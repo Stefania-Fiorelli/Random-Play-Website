@@ -1,4 +1,9 @@
-
+/*
+TO DO:
+- cambia nome classi interne a topnav
+- pulisci eventuali z-index
+- metti unica immagine logo al posto di due
+*/
 
 body{
     background-color: #323232;
@@ -10,7 +15,7 @@ body{
 
 .topnav {
     /*Stile del menu*/
-    position: relative;
+    position: fixed;
     width: 100%;
     border-top: 1em solid #FDDD1D;
     border-bottom: 1em solid #FDDD1D;
@@ -30,8 +35,12 @@ body{
 }
 
 /*La versione compatta del logo e il menu burger sono nascosti nella versiona desktop*/
-.logo_compact_nav, .burger {
+.topnav_logo_compact, #burger {
     display: none;
+}
+
+.menu{
+    padding: 0;
 }
 
 .menu li {
@@ -69,46 +78,46 @@ a {
         display: none;
     }
 
-    .logo_compact_nav {
+    .topnav_logo_compact, #burger {
         display: inline;
         height: 3em;
         padding: 1em;
     }
 
-    .burger {
-        display: inline;
-        font-size: 2em;
-        padding-right: 1em;
+    #burger {
+        cursor: pointer;
+        transform-origin: center;
+        transition: transform 0.2s ease-in;
     }
 
     .menu {
-        /*Menu posizionato fuori dalla pagina*/
         position: absolute;
-        top: 100%;
-        left: 0em;
- 
-        padding: 1em;
-        margin: 0;
-        width: 100%;
-        
-        background-color: #323232;
-        border-bottom: #FDDD1D solid 2px;
-
         display: flex;
         flex-direction: column;
         align-items: center;
         
-        transition: all ease-in-out 0.4s;
-        opacity: 0;
+        top: 100%;
+        width: 100%;
+
+        background-color: #323232;
+        border-bottom: #FDDD1D solid 2px;
+        
+        max-height: 0;
+        overflow: hidden;
     }
 
     .menu li{
+        display: block;
+        text-align: center;
         margin: 0.1em;
+        width: 100%;
     }
 
     .menu.responsive {
-        top: 6em;
-        opacity: 1;
+        top: 5em;
+        transition: all ease-in-out 0.2s;
+        padding: 1em 0em;
+        max-height: 200%;
     }
     
 
