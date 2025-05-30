@@ -7,29 +7,31 @@ body{
     margin: 0;
 }
 
+
 .topnav {
-    position: fixed;
-    padding: 1em;
-    width: calc(100% - 2em);
+    /*Stile del menu*/
+    position: relative;
+    width: 100%;
     border-top: 1em solid #FDDD1D;
     border-bottom: 1em solid #FDDD1D;
+    background-color: #323232;
     box-shadow: rgba(80, 83, 95, 0.541) 0px 0px 8px;
+    z-index: 5;
+
+    /*Disposizione contenuti*/
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.logo_nav {
+.topnav_logo {
     height: 4em;
-    vertical-align: middle;
-    padding-left: 1em;
+    padding: 1em;
 }
 
 /*La versione compatta del logo e il menu burger sono nascosti nella versiona desktop*/
 .logo_compact_nav, .burger {
     display: none;
-}
-
-.menu {
-    float: right;
-    padding: 0;
 }
 
 .menu li {
@@ -55,44 +57,49 @@ a {
     color: white;
 }
 
+.shop_img {
+    position: relative;
+    width: 100%;
+}
+
 
 @media screen and (max-width:950px) {
-
-    nav {
-        border-top: 0.75em solid #FDDD1D;
-        border-bottom: 0.75em solid #FDDD1D;
-    }
-
-    .logo_nav {
+    
+    .topnav_logo {
         display: none;
     }
 
-    .logo_compact_nav, .burger{
-        display: inline;
-        vertical-align: middle;
-    }
-
     .logo_compact_nav {
+        display: inline;
         height: 3em;
+        padding: 1em;
     }
 
     .burger {
-        float: right;
+        display: inline;
         font-size: 2em;
-        margin: 0;
+        padding-right: 1em;
     }
 
     .menu {
+        /*Menu posizionato fuori dalla pagina*/
         position: absolute;
-        top: -10em;
+        top: 100%;
         left: 0em;
+ 
+        padding: 1em;
+        margin: 0;
+        width: 100%;
+        
+        background-color: #323232;
+        border-bottom: #FDDD1D solid 2px;
+
         display: flex;
         flex-direction: column;
         align-items: center;
-        margin: 0;
-        width: 100%;
+        
         transition: all ease-in-out 0.4s;
-        z-index: -1;
+        opacity: 0;
     }
 
     .menu li{
@@ -100,9 +107,8 @@ a {
     }
 
     .menu.responsive {
-        top: 5em;
-        left: 0em;
-        background-color: #323232;
+        top: 6em;
+        opacity: 1;
     }
     
 
