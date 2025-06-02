@@ -2,8 +2,8 @@
 TO DO:
 - cambia nome classi interne a topnav
 - pulisci eventuali z-index
-- metti unica immagine logo al posto di due
 - chiudi menu se è aperto e la finestra torna in versione desktop
+- footer con div width???
 */
 
 body{
@@ -13,6 +13,10 @@ body{
     margin: 0;
 }
 
+a {
+    text-decoration: none;
+    color: white;
+}
 
 .topnav {
     /*Stile del menu*/
@@ -50,7 +54,7 @@ body{
     margin: 1em;
 }
 
-.menu li a:hover {
+.menu li a:hover, .footer a:hover{
     color: #FDDD1D;
 }
 
@@ -62,16 +66,57 @@ body{
     border-color: #FDDD1D;
 }
 
-a {
-    text-decoration: none;
-    color: white;
-}
-
 .shop_img {
     position: relative;
     width: 100%;
 }
 
+.footer {
+    border-top: 3px solid #FDDD1D;
+    display: flex;
+    flex-direction: row;
+    align-items: center; /*Centra verticalmente le colonne*/
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.footer_column {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer_column_group {
+    display: flex;
+    flex-direction: row;
+    align-items: center; /*Centra verticalmente le righe*/
+}
+
+.footer a {
+    padding: 0.4em;
+}
+
+#socials{
+    display: flex;
+    flex-direction: row;
+    padding-right: 1em;
+}
+
+#socials img {
+    height: 3em;
+    padding: 1em;
+}
+
+.footer_logo {
+    display: inline;
+    height: 6em;
+    padding: 2em;
+}
+
+.footer_icons {
+    display: inline;
+    height: 2em;
+    padding: 0.5em;
+}
 
 @media screen and (max-width:900px) {
 
@@ -117,6 +162,10 @@ a {
         transition: all ease-in-out 0.2s;
         padding: 1em 0em;
         max-height: 200%;
+    }
+
+    #footer_menu {
+        display: none;
     }
     
 

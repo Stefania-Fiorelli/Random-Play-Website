@@ -1,7 +1,14 @@
-
+window.onload = function() {
+    changeLogo();
+}
 
 window.onresize = function() {
+    changeLogo();
+}
+
+function changeLogo() {
     const img = document.getElementsByClassName("topnav_logo")[0];
+    img.setAttribute("alt", "Random Play");
     if(window.innerWidth <= 900) {
         img.setAttribute("src", "images/random_play_logo_small.png");
     } else {
