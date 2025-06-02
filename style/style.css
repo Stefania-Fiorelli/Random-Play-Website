@@ -3,6 +3,7 @@ TO DO:
 - cambia nome classi interne a topnav
 - pulisci eventuali z-index
 - metti unica immagine logo al posto di due
+- chiudi menu se è aperto e la finestra torna in versione desktop
 */
 
 body{
@@ -34,8 +35,8 @@ body{
     padding: 1em;
 }
 
-/*La versione compatta del logo e il menu burger sono nascosti nella versiona desktop*/
-.topnav_logo_compact, #burger {
+/*L'icona del menu burger è nascosta nella versiona desktop*/
+#burger {
     display: none;
 }
 
@@ -72,19 +73,17 @@ a {
 }
 
 
-@media screen and (max-width:950px) {
-    
-    .topnav_logo {
-        display: none;
-    }
+@media screen and (max-width:900px) {
 
-    .topnav_logo_compact, #burger {
-        display: inline;
+    .topnav_logo {
         height: 3em;
-        padding: 1em;
     }
 
     #burger {
+        display: inline;
+        height: 3em;
+        padding: 1em;
+
         cursor: pointer;
         transform-origin: center;
         transition: transform 0.2s ease-in;
