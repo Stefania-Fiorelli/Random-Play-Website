@@ -3,7 +3,9 @@ TO DO:
 - cambia nome classi interne a topnav
 - pulisci eventuali z-index
 - chiudi menu se è aperto e la finestra torna in versione desktop
-- footer con div width???
+- usa display flex per fare sezione aurea contacts
+- mobile version di tutto il corpo
+- interazioni con immagini
 */
 
 body{
@@ -18,7 +20,7 @@ a {
     color: white;
 }
 
-.topnav {
+#topnav {
     /*Stile del menu*/
     position: fixed;
     width: 100%;
@@ -66,9 +68,115 @@ a {
     border-color: #FDDD1D;
 }
 
-.shop_img {
-    position: relative;
+#contacts_section {
+    padding-top: 4em; /*con la dimensione standard del font lo spazio necessario sarebbe 8em, ma essendo il font di questo elemento 2em allora va dimezzato*/
+    display: grid;
+    grid-template-columns: 1fr 1.618fr;
+    font-size: 2em;
+}
+
+.contacts_column{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact_info {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center; /*Centra verticalmente le righe*/
+}
+
+#shop_img {
     width: 100%;
+}
+
+#contacts_form_section {
+    background-color: #FDDD1D;
+    text-align: center;
+}
+
+#contacts_form_section h2 {
+    margin: 0;
+    padding-top: 1.5em;
+
+    color: #323232;
+    text-transform: uppercase;
+    font-family: Stardos Stencil, serif;
+    font-size: 3em;
+}
+
+#contacts_form_section p {
+    margin: 0;
+    color: #323232;
+
+    font-size: 1.5em;
+}
+
+form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    align-items: center;
+    width: 50%;
+    padding: 1em;
+    margin: auto; /*centra orizzontalmente il form*/
+}
+
+.input_box {
+    width: 100%;
+    background-color: #323232;
+    padding: 1%;
+    margin: 1%;
+    font-size: 0.8em;
+    text-align: left;
+}
+
+.input_box input, .input_box textarea {
+    width: 100%;
+    background: #323232;
+    border: none;
+    border-bottom: white 2px solid;
+    padding: 0.5em 0;
+
+    color: white;
+    font-family: Avenir Next Condensed, sans-serif;
+    font-size: 1.4em;
+}
+
+.input_box input:focus, .input_box textarea:focus {
+    outline: none;
+}
+
+#box_first_name, #box_last_name {
+    width: 46%; 
+}
+
+#box_message textarea {
+    height: 5em;
+    resize: vertical;
+}
+
+#button {
+    border: #323232 2px solid;
+    background-color: #32323200;
+
+    font-family: Avenir Next Condensed, sans-serif;
+    font-size: 1.5em;
+
+    padding: 0.5em 1.5em;
+    margin: auto;
+}
+
+
+#contacts_img_section {
+    height: 30em;
+    background-image: url(../images/bangboo_counter.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
 
 .footer {
@@ -78,17 +186,6 @@ a {
     align-items: center; /*Centra verticalmente le colonne*/
     justify-content: space-evenly;
     flex-wrap: wrap;
-}
-
-.footer_column {
-    display: flex;
-    flex-direction: column;
-}
-
-.footer_column_group {
-    display: flex;
-    flex-direction: row;
-    align-items: center; /*Centra verticalmente le righe*/
 }
 
 .footer a {

@@ -7,7 +7,8 @@
     <script src="script/script.js"></script>
 </head>
 <body>
-    <nav class="topnav">
+
+    <nav id="topnav">
         <img class="topnav_logo" src="" alt="">
         <ul class="menu">
             <li><a href="#">Home</a></li>
@@ -18,21 +19,68 @@
         <img id="burger" src="images/burger_open.png" alt="Burger Menu" onclick="openMenu()"> 
     </nav>
 
-    <img class="shop_img" src="images/shop_outside.png" alt="Shop Image">
+    <section id="contacts_section">
+        <div class="contacts_column">
+            <div class="contact_info">
+                <img class="footer_icons" src="images/location.png" alt="location">
+                <span>6th Street, New Eridu</span>
+            </div>
+            <div class="contact_info">
+                <img class="footer_icons" src="images/phone.png" alt="phone">
+                <span>+20 240703</span> 
+            </div>
+            <div class="contact_info">
+                <img class="footer_icons" src="images/mail.png" alt="mail">
+                <span>randomplay@business.ne</span>
+            </div>
+        </div>
+
+        <img id="shop_img" src="images/shop_outside.png" alt="Shop Image">
+    </section>
+    
+    <section id="contacts_form_section">
+        <h2>Need more information?</h2>
+        <p>Fill the form below to send us a message, we will reply as soon as possible with an e-mail!</p>
+        <form>
+            <div class="input_box" id="box_first_name">
+                <input type="text" id="first_name" name="first_name">
+                <label for="first_name">First Name</label>
+            </div>
+
+            <div class="input_box" id="box_last_name">
+                <input type="text" id="last_name" name="last_name">
+                <label for="last_name">Last Name</label>
+            </div>
+        
+            <div class="input_box" id="box_email">
+                <input type="email" id="email" name="email">
+                <label for="email">E-mail</label>
+            </div>
+
+            <div class="input_box" id="box_message">
+                <textarea name="message" id="message"></textarea>
+                <label for="message">Message</label>
+            </div>
+
+            <input type="submit" id="button" value="Submit">
+        </form>
+    </section>
+
+    <section id="contacts_img_section"></section>
 
     <footer class="footer">
         <img class="footer_logo" src="images/random_play_logo_small.png" alt="Random Play">
 
-        <div class="footer_column">
-            <div class="footer_column_group">
+        <div class="contacts_column">
+            <div class="contact_info">
                 <img class="footer_icons" src="images/location.png" alt="location">
                 <span>6th Street, New Eridu</span>
             </div>
-            <div class="footer_column_group">
+            <div class="contact_info">
                 <img class="footer_icons" src="images/phone.png" alt="phone">
                 <span>+20 240703</span> 
             </div>
-            <div class="footer_column_group">
+            <div class="contact_info">
                 <img class="footer_icons" src="images/mail.png" alt="mail">
                 <span>randomplay@business.ne</span>
             </div>
@@ -46,8 +94,8 @@
         </div>
 
         <div class="footer_column" id="socials">
-            <img class="footer_icons" src="images/instagram.png">
-            <img class="footer_icons" src="images/twitter.png">
+            <img class="footer_icons" src="images/instagram.png" alt="Instagram">
+            <img class="footer_icons" src="images/twitter.png"  alt= "X">
         </div>
     </footer>
 </body>
