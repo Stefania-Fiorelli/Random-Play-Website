@@ -1,0 +1,276 @@
+/*
+TO DO:
+- cambia nome classi interne a topnav
+- pulisci eventuali z-index
+- chiudi menu se è aperto e la finestra torna in versione desktop
+- usa display flex per fare sezione aurea contacts
+- mobile version di tutto il corpo
+- interazioni con immagini
+
+*/
+
+body{
+    background-color: #323232;
+    color: white;
+    font-family: Avenir Next Condensed, sans-serif;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+#topnav {
+    /*Stile del menu*/
+    position: fixed;
+    width: 100%;
+    border-top: 1em solid #FDDD1D;
+    border-bottom: 1em solid #FDDD1D;
+    background-color: #323232;
+    box-shadow: rgba(80, 83, 95, 0.541) 0px 0px 8px;
+    z-index: 5;
+
+    /*Disposizione contenuti*/
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topnav_logo {
+    height: 4em;
+    padding: 1em;
+}
+
+/*L'icona del menu burger è nascosta nella versiona desktop*/
+#burger {
+    display: none;
+}
+
+.menu{
+    padding: 0;
+}
+
+.menu li {
+    display: inline;
+    font-size: 1.5em;
+    margin: 1em;
+}
+
+.menu li a:hover, .footer a:hover{
+    color: #FDDD1D;
+}
+
+.current {
+    border-bottom: white 2px solid;
+}
+
+.current:hover {
+    border-color: #FDDD1D;
+}
+
+#contacts_section {
+    padding-top: 4em; /*con la dimensione standard del font lo spazio necessario sarebbe 8em, ma essendo il font di questo elemento 2em allora va dimezzato*/
+    display: grid;
+    grid-template-columns: 1fr 1.618fr;
+    font-size: 2em;
+}
+
+.contacts_column{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact_info {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center; /*Centra verticalmente le righe*/
+}
+
+#shop_img {
+    width: 100%;
+}
+
+#contacts_form_section, #register_form_section {
+    background-color: #FDDD1D;
+    text-align: center;
+    padding: 2em;
+}
+
+#contacts_form_section h2, #register_form_section h2 {
+    margin: 0;
+
+    color: #323232;
+    text-transform: uppercase;
+    font-family: Stardos Stencil, serif;
+    font-size: 3em;
+}
+
+#contacts_form_section p, #register_form p, #user_login_form p {
+    width: 100%;
+    margin: 1% 0;
+    color: #323232;
+
+    font-size: 1.5em;
+}
+
+form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    align-items: center;
+    width: 50%;
+    padding: 1em;
+    margin: auto; /*centra orizzontalmente il form*/
+}
+
+.input_box {
+    width: 100%;
+    background-color: #323232;
+    padding: 1%;
+    margin: 1%;
+    font-size: 0.8em;
+    text-align: left;
+}
+
+.input_box input, .input_box textarea {
+    width: 100%;
+    background: #323232;
+    border: none;
+    border-bottom: white 2px solid;
+    padding: 0.5em 0;
+
+    color: white;
+    font-family: Avenir Next Condensed, sans-serif;
+    font-size: 1.4em;
+}
+
+.input_box input:focus, .input_box textarea:focus {
+    outline: none;
+}
+
+.box_name {
+    width: 46%; 
+}
+
+#box_message textarea {
+    height: 5em;
+    resize: vertical;
+}
+
+.button {
+    border: #323232 2px solid;
+    background-color: #32323200;
+
+    font-family: Avenir Next Condensed, sans-serif;
+    font-size: 1.5em;
+
+    padding: 0.5em 1.5em;
+    margin: auto;
+}
+
+
+#contacts_img_section {
+    height: 30em;
+    background-image: url(../images/bangboo_counter.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+#register_form_section {
+    padding-top: 8em;
+}
+
+
+.footer {
+    border-top: 3px solid #FDDD1D;
+    display: flex;
+    flex-direction: row;
+    align-items: center; /*Centra verticalmente le colonne*/
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.footer a {
+    padding: 0.4em;
+}
+
+#socials{
+    display: flex;
+    flex-direction: row;
+    padding-right: 1em;
+}
+
+#socials img {
+    height: 3em;
+    padding: 1em;
+}
+
+.footer_logo {
+    display: inline;
+    height: 6em;
+    padding: 2em;
+}
+
+.footer_icons {
+    display: inline;
+    height: 2em;
+    padding: 0.5em;
+}
+
+@media screen and (max-width:900px) {
+
+    .topnav_logo {
+        height: 3em;
+    }
+
+    #burger {
+        display: inline;
+        height: 3em;
+        padding: 1em;
+
+        cursor: pointer;
+        transform-origin: center;
+        transition: transform 0.2s ease-in;
+    }
+
+    .menu {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        
+        top: 100%;
+        width: 100%;
+
+        background-color: #323232;
+        border-bottom: #FDDD1D solid 2px;
+        
+        max-height: 0;
+        overflow: hidden;
+    }
+
+    .menu li{
+        display: block;
+        text-align: center;
+        margin: 0.1em;
+        width: 100%;
+    }
+
+    .menu.responsive {
+        top: 5em;
+        transition: all ease-in-out 0.2s;
+        padding: 1em 0em;
+        max-height: 200%;
+    }
+
+    #footer_menu {
+        display: none;
+    }
+    
+
+}
