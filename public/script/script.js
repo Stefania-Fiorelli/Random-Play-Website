@@ -54,13 +54,8 @@ async function submit_message() {
             body: json_data
         });
         const result = await response.json();
-        if (result.success) {
-            form_res.textContent = result.message;
-            form.reset();
-        }
-        else {
-            form_res.textContent = result.message;
-        }
+        form_res.textContent = result.message;
+        if (result.success) form.reset();
     } 
     catch (error) {
         console.error("Errore:", error);
@@ -68,38 +63,81 @@ async function submit_message() {
 }
 
 function handle_reserved_area(){
-    const user_login_form = document.getElementById("user_login_form");
+    const register_form = document.getElementById("register_form");
+    if(register_form) register_form.addEventListener("submit", register);
 
-    if(user_login_form){
-        user_login_form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        await user_login();
+
+    const user_login_form = document.getElementById("user_login_form");
+    if(user_login_form) user_login_form.addEventListener("submit", login);
+
+    const admin_login_form = document.getElementById("admin_login_form");
+    if(admin_login_form) admin_login_form.addEventListener("submit", login);
+}
+
+async function register(event) {
+    event.preventDefault();
+    const form = document.getElementById("register_form");
+    const form_res = document.getElementById("register_form_res");
+
+    const form_data = new FormData(form)
+    const data = Object.fromEntries(form_data.entries());
+    
+    if(data['password'] !== data['confirm_password']) {
+        form_res.textContent = "The passwords do not match";
+        return;
+    }
+
+    try {
+        const json_data = JSON.stringify(data);
+        const response = await fetch("/register", {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: json_data
         });
+        const result = await response.json();
+        form_res.textContent = result.message;
+        if(result.success) form.reset();
+    }
+    catch (error) {
+        console.error("Errore:", error);
     }
 }
 
-async function user_login() {
+async function login(event) {
     
-    const form_res = document.getElementById("user_login_form_res");
-    const form = document.getElementById("user_login_form");
+    event.preventDefault();
+    const form = event.target;
+    const form_res = document.getElementById(form.id.concat("_res"));
+
     const form_data = new FormData(form);
     const data = Object.fromEntries(form_data.entries());
 
     try {
         const json_data = JSON.stringify(data);
-        console.log(json_data);
-        const response = await fetch("/user_login", {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: json_data
-        });
-        const result = await response.json();
-        if (result.success) {
-            form_res.textContent = result.message;
-            form.reset();
+        let response;
+
+        if (form.id === "user_login_form") {  
+            response = await fetch("/user_login", {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: json_data
+            });
+        } else if (form.id === "admin_login_form") {
+            response = await fetch("/admin_login", {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: json_data
+            });
         }
-        else {
-            form_res.textContent = result.message;
+        const result = await response.json();
+        form_res.textContent = result.message;
+        if (result.success && form.id === "user_login_form") {
+            form.reset();
+            window.location.href = "/user_private/reserved_user.html";
+        }
+        else if (result.success && form.id === "admin_login_form"){
+            form.reset();
+            window.location.href = "/admin_private/reserved_admin.html";
         }
     } 
     catch (error) {

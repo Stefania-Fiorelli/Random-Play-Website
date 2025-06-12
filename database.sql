@@ -1,6 +1,7 @@
+DROP DATABASE IF EXISTS random_play;
+CREATE DATABASE IF NOT EXISTS random_play;
 USE random_play;
 
-DROP TABLE IF EXISTS Videotapes;
 CREATE TABLE IF NOT EXISTS Videotapes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
@@ -9,16 +10,14 @@ CREATE TABLE IF NOT EXISTS Videotapes (
     image VARCHAR(200) NOT NULL
 );
 
-DROP TABLE IF EXISTS Users;
 CREATE TABLE IF NOT EXISTS Users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(20) NOT NULL,
     last_name VARCHAR(20) NOT NULL,
-    email VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL
 );
 
-DROP TABLE IF EXISTS Reservations;
 CREATE TABLE IF NOT EXISTS Reservations (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user INT NOT NULL,
@@ -29,13 +28,11 @@ CREATE TABLE IF NOT EXISTS Reservations (
     end_date DATE
 );
 
-DROP TABLE IF EXISTS Admins;
 CREATE TABLE IF NOT EXISTS Admins (
     admin VARCHAR(20) PRIMARY KEY,
     password VARCHAR(100) NOT NULL
 );
 
-DROP TABLE IF EXISTS Messages;
 CREATE TABLE IF NOT EXISTS Messages (
     id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(20) NOT NULL,
@@ -46,6 +43,9 @@ CREATE TABLE IF NOT EXISTS Messages (
 
 INSERT INTO Users (first_name, last_name, email, password) VALUES
 ('Stefania', 'Fiorelli', 'stefaniafiorelli03@gmail.com', 'kaeya5stelle');
+
+INSERT INTO Admins (admin, password) VALUES
+('stefania', 'kaeya');
 
 
 INSERT INTO Videotapes (title, genre, description, image) VALUES
