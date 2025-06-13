@@ -10,6 +10,7 @@ window.onload = function() {
             break;
         case '/rent.html':
             console.log("Rent page");
+            handle_rent();
             break;
         case '/contacts.html':
             console.log("Contacts page");
@@ -27,6 +28,58 @@ window.onload = function() {
 window.onresize = function() {
     changeLogo();
 }
+
+function handle_rent(){
+    get_videotapes();
+}
+
+async function get_videotapes(){
+    const response = await fetch("/get_videotapes");
+    const data = await response.json();
+    console.log(data);
+    let main_container = document.getElementById('videotapes-section');
+    for (let videotape of data.videotapes) {
+        const container = document.createElement('div');
+        container.className = 'videotape-container';
+        main_container.appendChild(container);
+
+        const title = document.createElement('h3');
+        title.className = 'movie-title';
+        title.textContent = videotape.title;
+        container.appendChild(title);
+
+        
+        const image = document.createElement('img');
+        image.className = 'movie-image';
+        image.setAttribute('src', videotape.image);
+        container.appendChild(image);
+        
+        const label = document.createElement('strong');
+        label.className = 'movie-genre';
+        label.textContent = 'Genre:';
+        container.appendChild(label);
+
+        const genre = document.createElement('p');
+        genre.className = 'movie-genre';
+        genre.textContent = videotape.genre;
+        container.appendChild(genre);
+
+        const description = document.createElement('p');
+        description.className = 'movie-description';
+        description.textContent = videotape.description;
+        container.appendChild(description);
+
+
+        if(!videotape.reserved) {
+            const button = document.createElement('button');
+            button.className = 'movie-button';
+            button.setAttribute('id', videotape.title.replaceAll(' ', '_'));
+            button.textContent = 'Rent';
+            container.appendChild(button);
+        }
+    }
+}
+
 
 function handle_submit_message(){
     const info_form = document.getElementById("info_form");

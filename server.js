@@ -28,6 +28,46 @@ const pool = mysql.createPool({
     queueLimit: 0
 })
 
+// Raccolta delle videocassette
+app.get("/get_videotapes", async (req, res) => {
+    const query_all = "SELECT * FROM Videotapes";
+    const query_not_available = "SELECT videotape FROM Reservations WHERE CURDATE() BETWEEN start_date AND end_date";
+    const connection = await pool.promise().getConnection();
+
+    try {
+        const [videotapes_all] = await connection.execute(query_all);
+        const [reserved] = await connection.execute(query_not_available);
+        const reserved_id = new Set(reserved.map(r => r.videotape));
+
+        const result = videotapes_all.map(videotape => {
+            const isReserved = reserved_id.has(videotape.id);
+            return {
+                title: videotape.title,
+                genre:  videotape.genre,
+                description: videotape.description,
+                image: videotape.image,
+                reserved: isReserved
+            };
+            
+        });
+        return res.json({
+            success: true,
+            videotapes: result
+        })
+    }
+    catch (err){
+        console.error("Errore: ", err);
+        return res.status(500).json({
+            success: false,
+            message: "Sorry! an error has occurred while loading the page"
+        })
+    }
+    finally {
+        connection.release();
+    }
+     
+});
+
 // Inserimento dei messaggi inviati dagli utenti nel Database
 app.post("/send_message", async (req, res) => {
     const { first_name, last_name, email, message } = req.body;
@@ -68,7 +108,8 @@ app.post("/register", async (req, res) => {
             success: true,
             message: "Registration successful!"
         });
-    } catch (error) {
+    } 
+    catch (error) {
         if (error.code === 'ER_DUP_ENTRY') {
             return res.status(400).json({
                 success: false,
@@ -81,6 +122,9 @@ app.post("/register", async (req, res) => {
                 message: "Sorry! An error has occurred while registering."
             });
         }
+    }
+    finally {
+        connection.release();
     }
 });
 
@@ -99,7 +143,8 @@ app.post("/user_login", async (req, res) => {
         const user = rows[0];
         const payload = {
             userId: user.id,
-            userName: user.first_name
+            userName: user.first_name,
+            role: 'user'
         };
         const token = jwt.sign(payload, JWT_SECRET, {
             algorithm: "HS256",
@@ -123,6 +168,9 @@ app.post("/user_login", async (req, res) => {
             message: "Sorry! An error has occurred while logging in"
         });
     }
+    finally {
+        connection.release();
+    }
 });
 
 // Login per gli amministratori
@@ -138,7 +186,8 @@ app.post("/admin_login", async (req, res) => {
             })
         }
         const payload = {
-            admin: rows[0].admin
+            adminName: rows[0].admin,
+            role: 'admin'
         };
         const token = jwt.sign(payload, JWT_SECRET, {
             algorithm: "HS256",
@@ -162,6 +211,9 @@ app.post("/admin_login", async (req, res) => {
             message: "Sorry! An error has occurred while logging in"
         });
     }
+    finally {
+        connection.release();
+    }
 });
 
 app.post("/logout", authenticateToken, (req, res) => {
@@ -174,14 +226,14 @@ app.post("/logout", authenticateToken, (req, res) => {
 
 function authenticateToken(req, res, next) {
     const token = req.cookies.token;
-    if (!token) return res.redirect(302, '/index.html');
+    if (!token) return res.redirect(302, '/reserved_area.html');
     try {
         const payload = jwt.verify(token, JWT_SECRET);
         req.user = payload;
         next();
     }
     catch (error) {
-        return res.redirect(302, '/index.html');
+        return res.redirect(302, '/reserved_area.html');
     }
 }
 

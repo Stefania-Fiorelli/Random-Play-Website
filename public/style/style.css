@@ -70,7 +70,7 @@ a {
     border-color: #FDDD1D;
 }
 
-#contacts_section {
+#contacts_section, #videotapes-section {
     padding-top: 4em; /*con la dimensione standard del font lo spazio necessario sarebbe 8em, ma essendo il font di questo elemento 2em allora va dimezzato*/
     display: grid;
     grid-template-columns: 1fr 1.618fr;
