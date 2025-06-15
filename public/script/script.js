@@ -29,55 +29,72 @@ window.onresize = function() {
     changeLogo();
 }
 
-function handle_rent(){
-    get_videotapes();
+async function handle_rent(){
+    const result = await get_videotapes();
+    let main_container = document.getElementById('videotapes_section');
+    console.log(result);
+    if (result.success && result.videotapes) {
+        build_rent_page(result.videotapes);
+    }
+    else {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = result.message;
+        main_container.appendChild(paragraph);
+    }
 }
 
 async function get_videotapes(){
-    const response = await fetch("/get_videotapes");
+    const response = await fetch("/api/get_videotapes");
     const data = await response.json();
-    console.log(data);
-    let main_container = document.getElementById('videotapes-section');
-    for (let videotape of data.videotapes) {
-        const container = document.createElement('div');
-        container.className = 'videotape-container';
-        main_container.appendChild(container);
+    return data;
+    
+}
+
+function build_rent_page(videotapes) {
+    let container =  document.getElementById('videotapes_container');
+
+    for (let videotape of videotapes) {
 
         const title = document.createElement('h3');
-        title.className = 'movie-title';
+        title.className = 'movie_title';
         title.textContent = videotape.title;
         container.appendChild(title);
 
         
         const image = document.createElement('img');
-        image.className = 'movie-image';
+        image.className = 'movie_image';
         image.setAttribute('src', videotape.image);
         container.appendChild(image);
         
         const label = document.createElement('strong');
-        label.className = 'movie-genre';
+        label.className = 'movie_genre';
         label.textContent = 'Genre:';
         container.appendChild(label);
 
         const genre = document.createElement('p');
-        genre.className = 'movie-genre';
+        genre.className = 'movie_genre';
         genre.textContent = videotape.genre;
         container.appendChild(genre);
 
         const description = document.createElement('p');
-        description.className = 'movie-description';
+        description.className = 'movie_description';
         description.textContent = videotape.description;
         container.appendChild(description);
 
 
         if(!videotape.reserved) {
             const button = document.createElement('button');
-            button.className = 'movie-button';
+            button.className = 'movie_button';
             button.setAttribute('id', videotape.title.replaceAll(' ', '_'));
             button.textContent = 'Rent';
             container.appendChild(button);
+            button.addEventListener("click", rent_videotape)
         }
     }
+}
+
+function rent_videotape(event) {
+    const movie = event.target.id;
 }
 
 
@@ -101,7 +118,7 @@ async function submit_message() {
     try {
         const json_data = JSON.stringify(data);
         console.log(json_data);
-        const response = await fetch("/send_message", {
+        const response = await fetch("/api/send_message", {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: json_data
@@ -142,7 +159,7 @@ async function register(event) {
 
     try {
         const json_data = JSON.stringify(data);
-        const response = await fetch("/register", {
+        const response = await fetch("/api/register", {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: json_data
@@ -170,13 +187,13 @@ async function login(event) {
         let response;
 
         if (form.id === "user_login_form") {  
-            response = await fetch("/user_login", {
+            response = await fetch("/api/user_login", {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: json_data
             });
         } else if (form.id === "admin_login_form") {
-            response = await fetch("/admin_login", {
+            response = await fetch("/api/admin_login", {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: json_data

@@ -7,6 +7,7 @@ TO DO:
 - mobile version di tutto il corpo
 - interazioni con immagini
 - cambia tutti i nomi in camelCase
+- implementa BOTTONE logout
 
 */
 
@@ -20,6 +21,17 @@ body{
 a {
     text-decoration: none;
     color: white;
+}
+
+p {
+    display: inline;
+}
+
+h1, h2, h3,  h4 {
+    margin: 0;
+    color: #323232;
+    text-transform: uppercase;
+    font-family: Stardos Stencil, serif;
 }
 
 #topnav {
@@ -70,6 +82,18 @@ a {
     border-color: #FDDD1D;
 }
 
+#videotapes_section {
+    padding-top: 8em;
+    background-image: url("../images/videotapes_shelf.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.movie_title {
+    color: white;
+}
+
 #contacts_section, #videotapes-section {
     padding-top: 4em; /*con la dimensione standard del font lo spazio necessario sarebbe 8em, ma essendo il font di questo elemento 2em allora va dimezzato*/
     display: grid;
@@ -101,11 +125,6 @@ a {
 }
 
 #contacts_form_section h2, #register_form_section h2 {
-    margin: 0;
-
-    color: #323232;
-    text-transform: uppercase;
-    font-family: Stardos Stencil, serif;
     font-size: 3em;
 }
 

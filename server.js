@@ -29,7 +29,7 @@ const pool = mysql.createPool({
 })
 
 // Raccolta delle videocassette
-app.get("/get_videotapes", async (req, res) => {
+app.get("/api/get_videotapes", async (req, res) => {
     const query_all = "SELECT * FROM Videotapes";
     const query_not_available = "SELECT videotape FROM Reservations WHERE CURDATE() BETWEEN start_date AND end_date";
     const connection = await pool.promise().getConnection();
@@ -69,7 +69,7 @@ app.get("/get_videotapes", async (req, res) => {
 });
 
 // Inserimento dei messaggi inviati dagli utenti nel Database
-app.post("/send_message", async (req, res) => {
+app.post("/api/send_message", async (req, res) => {
     const { first_name, last_name, email, message } = req.body;
     if (!first_name || !email || !message) {
         return res.status(400).json({
@@ -99,11 +99,12 @@ app.post("/send_message", async (req, res) => {
 });
 
 // Registrazione per gli utenti
-app.post("/register", async (req, res) => {
+app.post("/api/register", async (req, res) => {
     const { first_name, last_name, email, password } = req.body;
     const query = "INSERT INTO Users (first_name, last_name, email, password) VALUES (?, ?, ?, ?)";
+    const connection = await pool.promise.getConnection();
     try {
-        await pool.promise().execute(query, [first_name, last_name, email, password]);
+        await connection.execute(query, [first_name, last_name, email, password]);
         return res.json({
             success: true,
             message: "Registration successful!"
@@ -129,11 +130,12 @@ app.post("/register", async (req, res) => {
 });
 
 // Login per gli utenti
-app.post("/user_login", async (req, res) => {
+app.post("/api/user_login", async (req, res) => {
     const { email, password } = req.body;
     const query = "SELECT id, first_name FROM Users WHERE email = ? AND password = ?";
+    const connection = await pool.promise().getConnection();
     try {
-        const [rows, fields] = await pool.promise().execute(query, [email, password]);
+        const [rows, fields] = await connection.execute(query, [email, password]);
         if (rows.length === 0){
             return res.json({
                 success: false,
@@ -152,7 +154,7 @@ app.post("/user_login", async (req, res) => {
         });
         res.cookie("token", token, {
             httpOnly: true,
-            secure: false, // Set to false for local development (true for production with HTTPS)
+            secure: true,
             maxAge: 360000,
             sameSite: "strict"
         });
@@ -174,11 +176,12 @@ app.post("/user_login", async (req, res) => {
 });
 
 // Login per gli amministratori
-app.post("/admin_login", async (req, res) => {
+app.post("/api/admin_login", async (req, res) => {
     const { admin, password } = req.body;
     const query = "SELECT * FROM Admins WHERE admin = ? AND password = ?";
+    const connection = await pool.promise().getConnection();
     try {
-        const [rows, fields] = await pool.promise().execute(query, [admin, password]);
+        const [rows, fields] = await connection.execute(query, [admin, password]);
         if (rows.length === 0){
             return res.json({
                 success: false,
@@ -216,7 +219,7 @@ app.post("/admin_login", async (req, res) => {
     }
 });
 
-app.post("/logout", authenticateToken, (req, res) => {
+app.post("/api/logout", authenticateToken, (req, res) => {
     res.clearCookie("token");
     res.json({
         success: true,
@@ -226,13 +229,22 @@ app.post("/logout", authenticateToken, (req, res) => {
 
 function authenticateToken(req, res, next) {
     const token = req.cookies.token;
-    if (!token) return res.redirect(302, '/reserved_area.html');
+    
+    // Utente non autenticato
+    if (!token) {
+        // Richiesta API, non avviene reindirizzamento
+        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
+        // Richiesta pagina, necessario reindirizzamento
+        return res.redirect(302, '/reserved_area.html');
+    }
+
     try {
         const payload = jwt.verify(token, JWT_SECRET);
         req.user = payload;
         next();
     }
     catch (error) {
+        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
         return res.redirect(302, '/reserved_area.html');
     }
 }
