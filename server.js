@@ -11,9 +11,28 @@ const JWT_SECRET = process.env.JWT_SECRET;
 app.use(express.json());
 app.use(cookieParser());
 
+app.use('/reserved_area.html', (req, res, next) => {
+    const token = req.cookies.token;
+    
+    try {
+        const payload = jwt.verify(token, JWT_SECRET);
+
+        if (payload.role === 'admin') {
+            return res.redirect('/admin/admin_dashboard.html');
+        } 
+        else if (payload.role === 'user') {
+            return res.redirect('/private/user_dashboard.html');
+        }
+
+        next();
+    } catch (error) {
+        next();
+    }
+});
+
 app.use(express.static(__dirname + '/public'));
-app.use('/user_private', authenticateToken, express.static(__dirname + '/user_private'));
-app.use('/admin_private', authenticateToken, express.static(__dirname + '/admin_private'));
+app.use('/private', authenticateToken, express.static(__dirname + '/private'));
+app.use('/admin', authenticateToken, express.static(__dirname + '/admin'));
 
 
 
@@ -28,6 +47,12 @@ const pool = mysql.createPool({
     queueLimit: 0
 })
 
+// Controlla se l'utente ha effettuato il login
+app.get("/api/check_auth", authenticateToken, (req, res) => {
+    console.log(req.user);
+    res.json({loggedIn: true, role: req.user.role})
+});
+
 // Raccolta delle videocassette
 app.get("/api/get_videotapes", async (req, res) => {
     const query_all = "SELECT * FROM Videotapes";
@@ -37,10 +62,10 @@ app.get("/api/get_videotapes", async (req, res) => {
     try {
         const [videotapes_all] = await connection.execute(query_all);
         const [reserved] = await connection.execute(query_not_available);
-        const reserved_id = new Set(reserved.map(r => r.videotape));
+        const reserved_title = new Set(reserved.map(r => r.videotape));
 
         const result = videotapes_all.map(videotape => {
-            const isReserved = reserved_id.has(videotape.id);
+            const isReserved = reserved_title.has(videotape.title);
             return {
                 title: videotape.title,
                 genre:  videotape.genre,
@@ -66,6 +91,57 @@ app.get("/api/get_videotapes", async (req, res) => {
         connection.release();
     }
      
+});
+
+// Prenotazione della videocassetta
+app.post("/api/send_reservation", authenticateToken, async (req, res) => {
+    const { videotape, start_date, end_date } = req.body;
+    const user = req.user.userId; 
+
+    if (!videotape || !start_date || !end_date) {
+        return res.status(400).json({
+            success: false,
+            message: "Missing reservation data."
+        });
+    }
+
+    // Controllo che la data di fine prenotazione sia dopo la data di inizio
+    if (new Date(end_date) <= new Date(start_date)) {
+        return res.status(400).json({
+            success: false,
+            message: "End date must be after start date."
+        });
+    }
+
+    const connection = await pool.promise().getConnection();
+    try {
+        // Controllo che la videocassetta non sia già prenotata per le date selezionate
+        const query_not_available = 'SELECT * FROM Reservations WHERE videotape = ? AND (start_date <= ? AND end_date >= ?)'
+        const [not_available] = await connection.execute(query_not_available, [videotape, end_date, start_date]);
+        if (not_available.length > 0) {
+            return res.json({
+                success: false,
+                message: "This videotape is already reserved for the selected dates."
+            });
+        }
+
+        const query = 'INSERT INTO Reservations (user, videotape, start_date, end_date) VALUES (?, ?, ?, ?)';
+        await connection.execute(query, [user, videotape, start_date, end_date]);
+        return res.json({
+            success: true,
+            message: "Reservation successful!"
+        });
+    } 
+    catch (err) {
+        console.error("Errore nella prenotazione:", err);
+        return res.status(500).json({
+            success: false,
+            message: "Sorry! An error has occurred while reserving."
+        });
+    } 
+    finally {
+        connection.release();
+    }
 });
 
 // Inserimento dei messaggi inviati dagli utenti nel Database

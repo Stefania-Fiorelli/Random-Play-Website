@@ -35,6 +35,13 @@ async function handle_rent(){
     console.log(result);
     if (result.success && result.videotapes) {
         build_rent_page(result.videotapes);
+        
+        const params = new URLSearchParams(window.location.search);
+        const videotape = params.get('movieId');
+        if (videotape) {
+            const button = document.getElementById(videotape);
+            if (button) button.click();
+        }
     }
     else {
         const paragraph = document.createElement('p');
@@ -51,9 +58,13 @@ async function get_videotapes(){
 }
 
 function build_rent_page(videotapes) {
-    let container =  document.getElementById('videotapes_container');
+    const videotapes_container =  document.getElementById('videotapes_container');
 
     for (let videotape of videotapes) {
+
+        const container = document.createElement('div');
+        container.className = 'movie_container';
+        videotapes_container.appendChild(container);
 
         const title = document.createElement('h3');
         title.className = 'movie_title';
@@ -85,7 +96,7 @@ function build_rent_page(videotapes) {
         if(!videotape.reserved) {
             const button = document.createElement('button');
             button.className = 'movie_button';
-            button.setAttribute('id', videotape.title.replaceAll(' ', '_'));
+            button.setAttribute('id', videotape.title);
             button.textContent = 'Rent';
             container.appendChild(button);
             button.addEventListener("click", rent_videotape)
@@ -93,10 +104,106 @@ function build_rent_page(videotapes) {
     }
 }
 
-function rent_videotape(event) {
-    const movie = event.target.id;
+async function rent_videotape(event) {
+    const videotape = event.target.id;
+    try {
+        const response = await fetch("/api/check_auth");
+        const result = await response.json();
+        const is_user_logged_in = result.loggedIn && result.role === 'user';
+        if (is_user_logged_in) {
+            show_reservation_form(videotape);
+        }
+        else {
+            window.location.href = `/reserved_area.html?redirect=/rent.html&movieId=${videotape}`;
+        }
+    }
+    catch (error) {
+        window.location.href = `/reserved_area.html?redirect=/rent.html&movieId=${videotape}`;
+    }
 }
 
+function show_reservation_form(videotape) {
+
+    const old_form = document.getElementById('reservation_form');
+    if (old_form) old_form.remove();
+
+    const form = document.createElement('form');
+    form.id = 'reservation_form';
+
+    const current_date = new Date().toJSON().slice(0, 10);
+
+    // Aggiunge il campo data-videotape, contenente il titolo del film selezionato, al form
+    form.dataset.videotape = videotape;
+
+    // Data inizio prenotazione 
+    const label_start = document.createElement('label');
+    label_start.textContent = 'Start Date: ';
+    const input_start = document.createElement('input');
+    input_start.type = 'date';
+    input_start.name = 'start_date';
+    input_start.setAttribute('min', current_date);
+    input_start.required = true;
+    label_start.appendChild(input_start);
+    form.appendChild(label_start);
+    
+    // Data fine prenotazione
+    const label_end = document.createElement('label');
+    label_end.textContent = 'End Date: ';
+    const input_end = document.createElement('input');
+    input_end.type = 'date';
+    input_end.name = 'end_date';
+    input_end.setAttribute('min', current_date);
+    input_end.required = true;
+    label_end.appendChild(input_end);
+    form.appendChild(label_end);
+
+    // Bottone conferma
+    const reserve_button = document.createElement('button');
+    reserve_button.type = 'submit';
+    reserve_button.textContent = 'Reserve';
+    form.appendChild(reserve_button)
+
+    // Bottone annulla
+    const cancel_button = document.createElement('button');
+    cancel_button.type = 'button';
+    cancel_button.textContent = 'Cancel';
+    cancel_button.onclick = () => form.remove();
+    form.appendChild(cancel_button);
+    
+    document.getElementById(videotape).closest('.movie_container').appendChild(form);
+    
+    // Definisco il compostamento da assumere quando il form viene inviato
+    form.addEventListener('submit', send_reservation);
+}
+
+async function send_reservation(event) {
+    event.preventDefault();
+    const form = event.target;
+    const form_data = new FormData(form);
+    const data = Object.fromEntries(form_data.entries());
+    data.videotape = form.dataset.videotape;
+
+    try {
+        const json_data = JSON.stringify(data);
+        const response = await fetch("/api/send_reservation", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: json_data
+        });
+        const result = await response.json();
+
+        const old_res = document.getElementById('reservation_response')
+        if (old_res) old_res.remove();
+        const form_res = document.createElement('p');
+        form_res.textContent = result.message;
+        form_res.setAttribute('id', 'reservation_response');
+        form.closest('.movie_container').appendChild(form_res);
+        if (result.success) form.remove();
+    } 
+    catch (error) {
+        console.error("Errore:", error);
+    }
+}
 
 function handle_submit_message(){
     const info_form = document.getElementById("info_form");
@@ -117,7 +224,6 @@ async function submit_message() {
 
     try {
         const json_data = JSON.stringify(data);
-        console.log(json_data);
         const response = await fetch("/api/send_message", {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
@@ -167,6 +273,12 @@ async function register(event) {
         const result = await response.json();
         form_res.textContent = result.message;
         if(result.success) form.reset();
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect');
+        const videotape = params.get('movieId');
+        if (redirect && videotape) {
+            window.location.href = `${redirect}?movieId=${videotape}`
+        }
     }
     catch (error) {
         console.error("Errore:", error);
@@ -203,18 +315,24 @@ async function login(event) {
         form_res.textContent = result.message;
         if (result.success && form.id === "user_login_form") {
             form.reset();
-            window.location.href = "/user_private/reserved_user.html";
+            const params = new URLSearchParams(window.location.search);
+            const redirect = params.get('redirect');
+            const videotape = params.get('movieId');
+            if (redirect && videotape) {
+                window.location.href = `${redirect}?movieId=${videotape}`
+            } else {
+                window.location.href = "/private/user_dashboard.html";
+            }
         }
         else if (result.success && form.id === "admin_login_form"){
             form.reset();
-            window.location.href = "/admin_private/reserved_admin.html";
+            window.location.href = "/admin/admin_dashboard.html";
         }
     } 
     catch (error) {
         console.error("Errore:", error);
     }
 }
-
 
 function changeLogo() {
     const img = document.getElementsByClassName("topnav_logo")[0];
