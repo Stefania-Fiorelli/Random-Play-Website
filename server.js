@@ -49,7 +49,6 @@ const pool = mysql.createPool({
 
 // Controlla se l'utente ha effettuato il login
 app.get("/api/check_auth", authenticateToken, (req, res) => {
-    console.log(req.user);
     res.json({loggedIn: true, role: req.user.role})
 });
 
@@ -93,6 +92,71 @@ app.get("/api/get_videotapes", async (req, res) => {
      
 });
 
+// Raccolta prenotazioni dell'utente
+app.get("/api/get_reservations", authenticateToken, async (req, res) => {
+    //CHECK WHICH TYPE OF USER
+    const user = req.user.userId;
+    query = 'SELECT * FROM Reservations WHERE user = ?';
+
+    const connection = await pool.promise().getConnection();
+    try {
+        const [reservations] = await connection.execute(query, [user]);
+        if (reservations.length === 0 ) {
+            return res.json({
+                success: false,
+                message: 'No reservations were found'
+            });
+        }
+        return res.json({
+            success: true,
+            reservations: reservations
+        });
+    }
+    catch (error) {
+        console.error("Errore nella raccolta delle prenotazioni:", error);
+        return res.json({
+            success: false,
+            message: 'There was an error while getting the reservations'
+        });
+    }
+});
+
+// Raccolta messaggi dell'utente
+app.get("/api/get_messages", authenticateToken, async (req, res) => {
+    const user = req.user.userId;
+    query = 'SELECT * FROM Messages WHERE email = (SELECT email from Users WHERE id = ?)';
+
+    const connection = await pool.promise().getConnection();
+    try {
+        const [messages] = await connection.execute(query, [user]);
+        if (messages.length === 0 ) {
+            return res.json({
+                success: false,
+                message: 'No messages were found'
+            });
+        }
+        return res.json({
+            success: true,
+            messages: messages
+        });
+    }
+    catch (error) {
+        console.error("Errore nella raccolta dei messaggi:", error);
+        return res.json({
+            success: false,
+            message: 'There was an error while getting the messages'
+        });
+    }
+});
+
+// Cancellazione di una prenotazione
+app.post("/api/cancel_reservation", authenticateToken, async (req, res) => {
+    const reservation_id = req.body.id;
+
+    // CHECK IF USER -> can only cancel their reservations
+    // CHECK IF ADMIN -> can cancel all reservations
+});
+
 // Prenotazione della videocassetta
 app.post("/api/send_reservation", authenticateToken, async (req, res) => {
     const { videotape, start_date, end_date } = req.body;
@@ -125,15 +189,15 @@ app.post("/api/send_reservation", authenticateToken, async (req, res) => {
             });
         }
 
-        const query = 'INSERT INTO Reservations (user, videotape, start_date, end_date) VALUES (?, ?, ?, ?)';
+        const query = 'INSERT INTO Reservations (user, videotape, start_date, end_date, status) VALUES (?, ?, ?, ?, true)';
         await connection.execute(query, [user, videotape, start_date, end_date]);
         return res.json({
             success: true,
             message: "Reservation successful!"
         });
     } 
-    catch (err) {
-        console.error("Errore nella prenotazione:", err);
+    catch (error) {
+        console.error("Errore nella prenotazione:", error);
         return res.status(500).json({
             success: false,
             message: "Sorry! An error has occurred while reserving."
@@ -153,10 +217,12 @@ app.post("/api/send_message", async (req, res) => {
             message: "Please fill out all the required data!"
         });
     }
-    const query = "INSERT INTO Messages (first_name, last_name, email, message) VALUES (?, ?, ?, ?)";
+    const current_date = new Date().toJSON().slice(0, 10);
+
+    const query = "INSERT INTO Messages (first_name, last_name, email, date, message) VALUES (?, ?, ?, ?, ?)";
     const connection = await pool.promise().getConnection();
     try {
-        await connection.execute(query, [first_name, last_name, email, message]);
+        await connection.execute(query, [first_name, last_name, email, current_date, message]);
         return res.json({
             success: true,
             message: "Message sent successfully!"

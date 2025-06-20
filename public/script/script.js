@@ -205,6 +205,7 @@ async function send_reservation(event) {
     }
 }
 
+
 function handle_submit_message(){
     const info_form = document.getElementById("info_form");
     if(info_form) {
@@ -241,7 +242,6 @@ async function submit_message() {
 function handle_reserved_area(){
     const register_form = document.getElementById("register_form");
     if(register_form) register_form.addEventListener("submit", register);
-
 
     const user_login_form = document.getElementById("user_login_form");
     if(user_login_form) user_login_form.addEventListener("submit", login);
