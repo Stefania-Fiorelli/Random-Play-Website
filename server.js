@@ -81,7 +81,7 @@ app.get("/api/get_videotapes", async (req, res) => {
 // Aggiunta di una videocassetta
 app.post("/api/insert_videotape", authenticateToken, async (req, res) =>{
     const role = req.user.role;
-    if (role === 'user') return res.status(403) // FORBIDDEN
+    if (role === 'user') return res.redirect(403, '/reserved_area.html');
 
     const {Title, Genre, Description, Cover} = req.body;
 
@@ -459,7 +459,7 @@ function authenticateToken(req, res, next) {
     // Utente non autenticato
     if (!token) {
         // Richiesta API, non avviene reindirizzamento
-        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false}); // UNAUTHORIZED
+        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
         
         // Richiesta pagina, necessario reindirizzamento
         return res.redirect(302, '/reserved_area.html');
@@ -471,7 +471,7 @@ function authenticateToken(req, res, next) {
         next();
     }
     catch (error) {
-        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false}); // UNAUTHORIZED
+        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
         return res.redirect(302, '/reserved_area.html');
     }
 }

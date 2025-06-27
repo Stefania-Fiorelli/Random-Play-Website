@@ -10,15 +10,15 @@ window.onload = function() {
             break;
         case '/rent.html':
             console.log("Rent page");
-            handle_rent();
+            handleRent();
             break;
         case '/contacts.html':
             console.log("Contacts page");
-            handle_submit_message();
+            handleSubmitMessage();
             break;
         case '/reserved_area.html':
             console.log("Reserved Area page");
-            handle_reserved_area();
+            handleReservedArea();
             break;
         default:
             console.log("Unknown page");
@@ -29,12 +29,12 @@ window.onresize = function() {
     changeLogo();
 }
 
-async function handle_rent(){
-    const result = await get_videotapes();
+async function handleRent(){
+    const result = await getVideotapes();
     let main_container = document.getElementById('videotapes_section');
     console.log(result);
     if (result.success && result.videotapes) {
-        build_rent_page(result.videotapes);
+        buildRentPage(result.videotapes);
         
         const params = new URLSearchParams(window.location.search);
         const videotape = params.get('movieId');
@@ -50,14 +50,14 @@ async function handle_rent(){
     }
 }
 
-async function get_videotapes(){
+async function getVideotapes(){
     const response = await fetch("/api/get_videotapes");
     const data = await response.json();
     return data;
     
 }
 
-function build_rent_page(videotapes) {
+function buildRentPage(videotapes) {
     const videotapes_container =  document.getElementById('videotapes_container');
 
     for (let videotape of videotapes) {
@@ -97,19 +97,22 @@ function build_rent_page(videotapes) {
         button.setAttribute('id', videotape.title);
         button.textContent = 'Rent';
         container.appendChild(button);
-        button.addEventListener("click", rent_videotape)
+        button.addEventListener("click", rentVideotape)
     
     }
 }
 
-async function rent_videotape(event) {
+async function rentVideotape(event) {
     const videotape = event.target.id;
     try {
         const response = await fetch("/api/check_auth");
         const result = await response.json();
         const is_user_logged_in = result.loggedIn && result.role === 'user';
         if (is_user_logged_in) {
-            show_reservation_form(videotape);
+            showReservationForm(videotape);
+        }
+        else if (result.role === 'admin') {
+            alert("You are currently logged in as an admin!");
         }
         else {
             window.location.href = `/reserved_area.html?redirect=/rent.html&movieId=${videotape}`;
@@ -120,7 +123,7 @@ async function rent_videotape(event) {
     }
 }
 
-function show_reservation_form(videotape) {
+function showReservationForm(videotape) {
 
     const old_form = document.getElementById('reservation_form');
     if (old_form) old_form.remove();
@@ -175,10 +178,10 @@ function show_reservation_form(videotape) {
     document.getElementById(videotape).closest('.movie_container').appendChild(form);
     
     // Definisco il comportamento da assumere quando il form viene inviato
-    form.addEventListener('submit', send_reservation);
+    form.addEventListener('submit', sendReservation);
 }
 
-async function send_reservation(event) {
+async function sendReservation(event) {
     event.preventDefault();
     const form = event.target;
     const form_data = new FormData(form);
@@ -208,17 +211,17 @@ async function send_reservation(event) {
 }
 
 
-function handle_submit_message(){
+function handleSubmitMessage(){
     const info_form = document.getElementById("info_form");
     if(info_form) {
         info_form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        await submit_message();
+        await submitMessage();
         });
     }
 }
 
-async function submit_message() {
+async function submitMessage() {
 
     const form_res = document.getElementById("info_form_res");
     const form = document.getElementById("info_form");
@@ -241,7 +244,7 @@ async function submit_message() {
     }
 }
 
-function handle_reserved_area(){
+function handleReservedArea(){
     const register_form = document.getElementById("register_form");
     if(register_form) register_form.addEventListener("submit", register);
 
