@@ -54,29 +54,15 @@ app.get("/api/check_auth", authenticateToken, (req, res) => {
 
 // Raccolta delle videocassette
 app.get("/api/get_videotapes", async (req, res) => {
-    const query_all = "SELECT * FROM Videotapes";
-    const query_not_available = "SELECT videotape FROM Reservations WHERE CURDATE() BETWEEN start_date AND end_date";
+    const query = "SELECT * FROM Videotapes";
     const connection = await pool.promise().getConnection();
 
     try {
-        const [videotapes_all] = await connection.execute(query_all);
-        const [reserved] = await connection.execute(query_not_available);
-        const reserved_title = new Set(reserved.map(r => r.videotape));
+        const [videotapes] = await connection.execute(query);
 
-        const result = videotapes_all.map(videotape => {
-            const isReserved = reserved_title.has(videotape.title);
-            return {
-                title: videotape.title,
-                genre:  videotape.genre,
-                description: videotape.description,
-                image: videotape.image,
-                reserved: isReserved
-            };
-            
-        });
         return res.json({
             success: true,
-            videotapes: result
+            videotapes: videotapes
         })
     }
     catch (err){
@@ -90,6 +76,31 @@ app.get("/api/get_videotapes", async (req, res) => {
         connection.release();
     }
      
+});
+
+// Aggiunta di una videocassetta
+app.post("/api/insert_videotape", authenticateToken, async (req, res) =>{
+    const role = req.user.role;
+    if (role === 'user') return res.status(403) // FORBIDDEN
+
+    const {Title, Genre, Description, Cover} = req.body;
+
+    const connection = await pool.promise().getConnection();
+    try {
+        const query = 'INSERT INTO Videotapes (title, genre, description, image) VALUES (?, ?, ?, ?)';
+        await connection.execute(query, [Title, Genre, Description, `/images/videotapes/${Cover}`]);
+        return res.json({
+            success: true,
+            message: "Videotape successfully added"
+        })
+    }
+    catch (error) {
+        console.error("Errore nell'inserimento di una videocassetta:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Sorry! An error has occurred while adding the videotape."
+        });
+    }
 });
 
 // Raccolta prenotazioni
@@ -130,7 +141,7 @@ app.get("/api/get_reservations", authenticateToken, async (req, res) => {
     }
     catch (error) {
         console.error("Errore nella raccolta delle prenotazioni:", error);
-        return res.json({
+        return res.status(500).json({
             success: false,
             message: 'There was an error while getting the reservations'
         });
@@ -169,7 +180,7 @@ app.get("/api/get_messages", authenticateToken, async (req, res) => {
     }
     catch (error) {
         console.error("Errore nella raccolta dei messaggi:", error);
-        return res.json({
+        return res.status(500).json({
             success: false,
             message: 'There was an error while getting the messages'
         });
@@ -241,13 +252,6 @@ app.delete("/api/cancel_reservation", authenticateToken, async (req, res) => {
 app.post("/api/send_reservation", authenticateToken, async (req, res) => {
     const { videotape, start_date, end_date } = req.body;
     const user = req.user.userId; 
-
-    if (!videotape || !start_date || !end_date) {
-        return res.status(400).json({
-            success: false,
-            message: "Missing reservation data."
-        });
-    }
 
     // Controllo che la data di fine prenotazione sia dopo la data di inizio
     if (new Date(end_date) <= new Date(start_date)) {
@@ -455,7 +459,8 @@ function authenticateToken(req, res, next) {
     // Utente non autenticato
     if (!token) {
         // Richiesta API, non avviene reindirizzamento
-        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
+        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false}); // UNAUTHORIZED
+        
         // Richiesta pagina, necessario reindirizzamento
         return res.redirect(302, '/reserved_area.html');
     }
@@ -466,7 +471,7 @@ function authenticateToken(req, res, next) {
         next();
     }
     catch (error) {
-        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
+        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false}); // UNAUTHORIZED
         return res.redirect(302, '/reserved_area.html');
     }
 }

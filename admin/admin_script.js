@@ -6,20 +6,89 @@ window.onresize = function() {
     changeLogo();
 }
 
+async function showInsertVideotape() {
+    const section = document.getElementById('insert_videotapes_section');
+
+    const old_form = document.getElementById('insert_videotapes_form');
+    if (old_form) old_form.remove();
+    
+    const form = document.createElement('form');
+    form.id = 'insert_videotapes_form';
+    section.appendChild(form);
+
+    const values  = [['Title', 100], ['Genre', 20], ['Description', 1000], ['Cover', 200]];
+    for (let value of values) {
+        const div = document.createElement('div');
+        div.className = 'input_box';
+
+        let input;
+        if (value[0] === 'Description') {
+            input = document.createElement('textarea');
+        }
+        else {
+            input = document.createElement('input');
+            input.type = 'text';
+        }
+        input.name = value[0];
+        input.setAttribute('maxlength', value[1]);
+        input.required = true;
+
+        const label = document.createElement('label');
+        label.textContent = value[0];
+
+
+        div.appendChild(input);
+        div.appendChild(label);
+        form.appendChild(div);
+    }
+
+    const button = document.createElement('button');
+    button.type = 'submit';
+    button.textContent = 'Insert Videotape';
+    form.appendChild(button);
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        await insertVideotape();
+    });
+}
+
+async function insertVideotape() {
+    const form = document.getElementById('insert_videotapes_form');
+    const form_data = new FormData(form);
+    const data = Object.fromEntries(form_data.entries());
+
+    try {
+        const json_data = JSON.stringify(data);
+        const response = await fetch("/api/insert_videotape", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: json_data
+        });
+        const result = await response.json();
+
+        alert(result.message);
+        if (result.success) form.reset();
+    }
+    catch (error) {
+        console.error("Errore:", error);
+    }
+}
+
 async function showReservations() {
     try {
         const response = await fetch("/api/get_reservations");
         const result = await response.json();
 
         if (result.success) {
-            const reservations_section = document.getElementById('reservations_section');
+            const section = document.getElementById('reservations_section');
 
             const old_table = document.getElementsByClassName('reservations_table')[0];
             if (old_table) old_table.remove();
 
             const table = document.createElement('table');
             table.className = 'reservations_table';
-            reservations_section.appendChild(table);
+            section.appendChild(table);
 
             const header_row = document.createElement('tr');
             table.appendChild(header_row);
@@ -75,14 +144,14 @@ async function showMessages() {
         const result = await response.json();
 
         if (result.success) {
-            const messages_section = document.getElementById('messages_section');
+            const section = document.getElementById('messages_section');
 
             const old_table = document.getElementsByClassName('messages_table')[0];
             if (old_table) old_table.remove();
 
             const table = document.createElement('table');
             table.className = 'messages_table';
-            messages_section.appendChild(table);
+            section.appendChild(table);
 
             const header_row = document.createElement('tr');
             table.appendChild(header_row);

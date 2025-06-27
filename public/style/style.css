@@ -8,9 +8,9 @@ TO DO:
 - interazioni con immagini
 - cambia tutti i nomi in camelCase
 - considera azione admin se loggato e prova a prenotare
-- aggiungi messaggio di cancellazione prenotazione
 - aggiungi possibilità per l'admin di aggiungere cassette al db
 - testa prenotazioni/messaggi di utenti diversi
+- aggiungi riposta a stato 401, 403
 */
 
 body{
@@ -130,7 +130,7 @@ h1, h2, h3,  h4 {
     font-size: 3em;
 }
 
-#contacts_form_section p, #register_form p, #user_login_form p {
+#contacts_form_section p, form p {
     width: 100%;
     margin: 1% 0;
     color: #323232;

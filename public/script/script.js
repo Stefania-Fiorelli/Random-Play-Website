@@ -92,15 +92,13 @@ function build_rent_page(videotapes) {
         description.textContent = videotape.description;
         container.appendChild(description);
 
-
-        if(!videotape.reserved) {
-            const button = document.createElement('button');
-            button.className = 'movie_button';
-            button.setAttribute('id', videotape.title);
-            button.textContent = 'Rent';
-            container.appendChild(button);
-            button.addEventListener("click", rent_videotape)
-        }
+        const button = document.createElement('button');
+        button.className = 'movie_button';
+        button.setAttribute('id', videotape.title);
+        button.textContent = 'Rent';
+        container.appendChild(button);
+        button.addEventListener("click", rent_videotape)
+    
     }
 }
 
@@ -138,22 +136,26 @@ function show_reservation_form(videotape) {
     // Data inizio prenotazione 
     const label_start = document.createElement('label');
     label_start.textContent = 'Start Date: ';
+    
     const input_start = document.createElement('input');
     input_start.type = 'date';
     input_start.name = 'start_date';
     input_start.setAttribute('min', current_date);
     input_start.required = true;
+    
     label_start.appendChild(input_start);
     form.appendChild(label_start);
     
     // Data fine prenotazione
     const label_end = document.createElement('label');
     label_end.textContent = 'End Date: ';
+    
     const input_end = document.createElement('input');
     input_end.type = 'date';
     input_end.name = 'end_date';
     input_end.setAttribute('min', current_date);
     input_end.required = true;
+    
     label_end.appendChild(input_end);
     form.appendChild(label_end);
 
@@ -172,7 +174,7 @@ function show_reservation_form(videotape) {
     
     document.getElementById(videotape).closest('.movie_container').appendChild(form);
     
-    // Definisco il compostamento da assumere quando il form viene inviato
+    // Definisco il comportamento da assumere quando il form viene inviato
     form.addEventListener('submit', send_reservation);
 }
 
