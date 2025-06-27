@@ -9,8 +9,8 @@ window.onresize = function() {
 async function showInsertVideotape() {
     const section = document.getElementById('insert_videotapes_section');
 
-    const old_form = document.getElementById('insert_videotapes_form');
-    if (old_form) old_form.remove();
+    const oldForm = document.getElementById('insert_videotapes_form');
+    if (oldForm) oldForm.remove();
     
     const form = document.createElement('form');
     form.id = 'insert_videotapes_form';
@@ -55,15 +55,15 @@ async function showInsertVideotape() {
 
 async function insertVideotape() {
     const form = document.getElementById('insert_videotapes_form');
-    const form_data = new FormData(form);
-    const data = Object.fromEntries(form_data.entries());
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
 
     try {
-        const json_data = JSON.stringify(data);
+        const jsonData = JSON.stringify(data);
         const response = await fetch("/api/insert_videotape", {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: json_data
+            body: jsonData
         });
         const result = await response.json();
 
@@ -83,21 +83,21 @@ async function showReservations() {
         if (result.success) {
             const section = document.getElementById('reservations_section');
 
-            const old_table = document.getElementsByClassName('reservations_table')[0];
-            if (old_table) old_table.remove();
+            const oldTable = document.getElementsByClassName('reservations_table')[0];
+            if (oldTable) oldTable.remove();
 
             const table = document.createElement('table');
             table.className = 'reservations_table';
             section.appendChild(table);
 
-            const header_row = document.createElement('tr');
-            table.appendChild(header_row);
+            const headerRow = document.createElement('tr');
+            table.appendChild(headerRow);
 
             const headers = ['Reservation ID', 'User', 'Videotape', 'Start', 'End', 'Cancel Reservation'];
             headers.forEach(header => {
                 const th = document.createElement('th');
                 th.textContent = header;
-                header_row.appendChild(th);
+                headerRow.appendChild(th);
             });
 
             
@@ -118,13 +118,13 @@ async function showReservations() {
                     row.appendChild(td);
                 });
                 
-                const cancel_button = document.createElement('button');
-                cancel_button.type = 'button';
-                cancel_button.className = 'table_button'
-                cancel_button.textContent = 'Cancel';
-                cancel_button.setAttribute('id', reservation.id)
-                cancel_button.addEventListener('click', cancelReservation);
-                row.appendChild(cancel_button);
+                const cancelButton = document.createElement('button');
+                cancelButton.type = 'button';
+                cancelButton.className = 'table_button'
+                cancelButton.textContent = 'Cancel';
+                cancelButton.setAttribute('id', reservation.id)
+                cancelButton.addEventListener('click', cancelReservation);
+                row.appendChild(cancelButton);
 
                 table.appendChild(row)
             }
@@ -146,21 +146,21 @@ async function showMessages() {
         if (result.success) {
             const section = document.getElementById('messages_section');
 
-            const old_table = document.getElementsByClassName('messages_table')[0];
-            if (old_table) old_table.remove();
+            const oldTable = document.getElementsByClassName('messages_table')[0];
+            if (oldTable) oldTable.remove();
 
             const table = document.createElement('table');
             table.className = 'messages_table';
             section.appendChild(table);
 
-            const header_row = document.createElement('tr');
-            table.appendChild(header_row);
+            const headerRow = document.createElement('tr');
+            table.appendChild(headerRow);
 
             const headers = ['Message ID', 'Sender','Email', 'First Name', 'Last Name', 'Date', 'Message'];
             headers.forEach(header => {
                 const th = document.createElement('th');
                 th.textContent = header;
-                header_row.appendChild(th);
+                headerRow.appendChild(th);
             });
 
             
@@ -197,14 +197,14 @@ async function showMessages() {
 
 async function cancelReservation(event) {
     const button = event.target;
-    const reservation_id = button.id;
+    const reservationId = button.id;
 
     try {
-        const json_data = JSON.stringify({id: reservation_id});
+        const jsonData = JSON.stringify({id: reservationId});
         const response = await fetch("/api/cancel_reservation", {
             method: 'DELETE',
             headers: {'Content-Type': 'application/json'},
-            body: json_data
+            body: jsonData
         });
         const result = await response.json();
         alert(result.message);
@@ -247,12 +247,12 @@ function changeLogo() {
 
 function openMenu() {
     document.getElementsByClassName("menu")[0].classList.toggle("responsive");
-    const burger_icon = document.getElementById("burger");
-    if(burger_icon.getAttribute("src") == "../images/burger_open.png") {
-        burger_icon.style.transform = "rotate(180deg)";
-        burger_icon.setAttribute("src", "../images/burger_close.png"); 
+    const burgerIcon = document.getElementById("burger");
+    if(burgerIcon.getAttribute("src") == "../images/burger_open.png") {
+        burgerIcon.style.transform = "rotate(180deg)";
+        burgerIcon.setAttribute("src", "../images/burger_close.png"); 
     } else {
-        burger_icon.style.transform = "rotate(0deg)";
-        burger_icon.setAttribute("src", "../images/burger_open.png");
+        burgerIcon.style.transform = "rotate(0deg)";
+        burgerIcon.setAttribute("src", "../images/burger_open.png");
     }
 }

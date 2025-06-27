@@ -121,8 +121,8 @@ app.get("/api/get_reservations", authenticateToken, async (req, res) => {
             const query = 'SELECT * FROM Reservations';
             [reservations] = await connection.execute(query);
 
-            const users_query = 'SELECT id, email FROM Users';
-            const [users] = await connection.execute(users_query);
+            const usersQuery = 'SELECT id, email FROM Users';
+            const [users] = await connection.execute(usersQuery);
             reservations.forEach(reservation =>{
                 reservation.user = users.find(user => user.id === reservation.user).email;
             });
@@ -264,9 +264,9 @@ app.post("/api/send_reservation", authenticateToken, async (req, res) => {
     const connection = await pool.promise().getConnection();
     try {
         // Controllo che la videocassetta non sia già prenotata per le date selezionate
-        const query_not_available = 'SELECT * FROM Reservations WHERE videotape = ? AND (start_date <= ? AND end_date >= ?)'
-        const [not_available] = await connection.execute(query_not_available, [videotape, end_date, start_date]);
-        if (not_available.length > 0) {
+        const queryNotAvailable = 'SELECT * FROM Reservations WHERE videotape = ? AND (start_date <= ? AND end_date >= ?)'
+        const [notAvailable] = await connection.execute(queryNotAvailable, [videotape, end_date, start_date]);
+        if (notAvailable.length > 0) {
             return res.json({
                 success: false,
                 message: "This videotape is already reserved for the selected dates."
@@ -301,12 +301,12 @@ app.post("/api/send_message", async (req, res) => {
             message: "Please fill out all the required data!"
         });
     }
-    const current_date = new Date().toJSON().slice(0, 10);
+    const currentDate = new Date().toJSON().slice(0, 10);
 
     const query = "INSERT INTO Messages (first_name, last_name, email, sender, date, message) VALUES (?, ?, ?, 'User', ?, ?)";
     const connection = await pool.promise().getConnection();
     try {
-        await connection.execute(query, [first_name, last_name, email, current_date, message]);
+        await connection.execute(query, [first_name, last_name, email, currentDate, message]);
         return res.json({
             success: true,
             message: "Message sent successfully!"
@@ -328,7 +328,7 @@ app.post("/api/send_message", async (req, res) => {
 app.post("/api/register", async (req, res) => {
     const { first_name, last_name, email, password } = req.body;
     const query = "INSERT INTO Users (first_name, last_name, email, password) VALUES (?, ?, ?, ?)";
-    const connection = await pool.promise.getConnection();
+    const connection = await pool.promise().getConnection();
     try {
         await connection.execute(query, [first_name, last_name, email, password]);
         return res.json({
@@ -343,7 +343,7 @@ app.post("/api/register", async (req, res) => {
                 message: "This email is already registered"
             });
         } else {
-            console.error("Errore nella registrazione:", err);
+            console.error("Errore nella registrazione:", error);
             return res.status(500).json({
                 success: false,
                 message: "Sorry! An error has occurred while registering."

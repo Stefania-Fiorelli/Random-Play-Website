@@ -1,5 +1,3 @@
-
-
 window.onload = function() {
     changeLogo();
 
@@ -31,7 +29,7 @@ window.onresize = function() {
 
 async function handleRent(){
     const result = await getVideotapes();
-    let main_container = document.getElementById('videotapes_section');
+    let mainContainer = document.getElementById('videotapes_section');
     console.log(result);
     if (result.success && result.videotapes) {
         buildRentPage(result.videotapes);
@@ -46,7 +44,7 @@ async function handleRent(){
     else {
         const paragraph = document.createElement('p');
         paragraph.textContent = result.message;
-        main_container.appendChild(paragraph);
+        mainContainer.appendChild(paragraph);
     }
 }
 
@@ -58,13 +56,13 @@ async function getVideotapes(){
 }
 
 function buildRentPage(videotapes) {
-    const videotapes_container =  document.getElementById('videotapes_container');
+    const videotapesContainer =  document.getElementById('videotapes_container');
 
     for (let videotape of videotapes) {
 
         const container = document.createElement('div');
         container.className = 'movie_container';
-        videotapes_container.appendChild(container);
+        videotapesContainer.appendChild(container);
 
         const title = document.createElement('h3');
         title.className = 'movie_title';
@@ -107,8 +105,8 @@ async function rentVideotape(event) {
     try {
         const response = await fetch("/api/check_auth");
         const result = await response.json();
-        const is_user_logged_in = result.loggedIn && result.role === 'user';
-        if (is_user_logged_in) {
+        const isUserLoggedIn = result.loggedIn && result.role === 'user';
+        if (isUserLoggedIn) {
             showReservationForm(videotape);
         }
         else if (result.role === 'admin') {
@@ -125,55 +123,55 @@ async function rentVideotape(event) {
 
 function showReservationForm(videotape) {
 
-    const old_form = document.getElementById('reservation_form');
-    if (old_form) old_form.remove();
+    const oldForm = document.getElementById('reservation_form');
+    if (oldForm) oldForm.remove();
 
     const form = document.createElement('form');
     form.id = 'reservation_form';
 
-    const current_date = new Date().toJSON().slice(0, 10);
+    const currentDate = new Date().toJSON().slice(0, 10);
 
     // Aggiunge il campo data-videotape, contenente il titolo del film selezionato, al form
     form.dataset.videotape = videotape;
 
     // Data inizio prenotazione 
-    const label_start = document.createElement('label');
-    label_start.textContent = 'Start Date: ';
+    const labelStart = document.createElement('label');
+    labelStart.textContent = 'Start Date: ';
     
-    const input_start = document.createElement('input');
-    input_start.type = 'date';
-    input_start.name = 'start_date';
-    input_start.setAttribute('min', current_date);
-    input_start.required = true;
+    const inputStart = document.createElement('input');
+    inputStart.type = 'date';
+    inputStart.name = 'start_date';
+    inputStart.setAttribute('min', currentDate);
+    inputStart.required = true;
     
-    label_start.appendChild(input_start);
-    form.appendChild(label_start);
+    labelStart.appendChild(inputStart);
+    form.appendChild(labelStart);
     
     // Data fine prenotazione
-    const label_end = document.createElement('label');
-    label_end.textContent = 'End Date: ';
+    const labelEnd = document.createElement('label');
+    labelEnd.textContent = 'End Date: ';
     
-    const input_end = document.createElement('input');
-    input_end.type = 'date';
-    input_end.name = 'end_date';
-    input_end.setAttribute('min', current_date);
-    input_end.required = true;
+    const inputEnd = document.createElement('input');
+    inputEnd.type = 'date';
+    inputEnd.name = 'end_date';
+    inputEnd.setAttribute('min', currentDate);
+    inputEnd.required = true;
     
-    label_end.appendChild(input_end);
-    form.appendChild(label_end);
+    labelEnd.appendChild(inputEnd);
+    form.appendChild(labelEnd);
 
     // Bottone conferma
-    const reserve_button = document.createElement('button');
-    reserve_button.type = 'submit';
-    reserve_button.textContent = 'Reserve';
-    form.appendChild(reserve_button)
+    const reserveButton = document.createElement('button');
+    reserveButton.type = 'submit';
+    reserveButton.textContent = 'Reserve';
+    form.appendChild(reserveButton)
 
     // Bottone annulla
-    const cancel_button = document.createElement('button');
-    cancel_button.type = 'button';
-    cancel_button.textContent = 'Cancel';
-    cancel_button.onclick = () => form.remove();
-    form.appendChild(cancel_button);
+    const cancelButton = document.createElement('button');
+    cancelButton.type = 'button';
+    cancelButton.textContent = 'Cancel';
+    cancelButton.onclick = () => form.remove();
+    form.appendChild(cancelButton);
     
     document.getElementById(videotape).closest('.movie_container').appendChild(form);
     
@@ -184,25 +182,25 @@ function showReservationForm(videotape) {
 async function sendReservation(event) {
     event.preventDefault();
     const form = event.target;
-    const form_data = new FormData(form);
-    const data = Object.fromEntries(form_data.entries());
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
     data.videotape = form.dataset.videotape;
 
     try {
-        const json_data = JSON.stringify(data);
+        const jsonData = JSON.stringify(data);
         const response = await fetch("/api/send_reservation", {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: json_data
+            body: jsonData
         });
         const result = await response.json();
 
-        const old_res = document.getElementById('reservation_response')
-        if (old_res) old_res.remove();
-        const form_res = document.createElement('p');
-        form_res.textContent = result.message;
-        form_res.setAttribute('id', 'reservation_response');
-        form.closest('.movie_container').appendChild(form_res);
+        const oldRes = document.getElementById('reservation_response')
+        if (oldRes) oldRes.remove();
+        const formRes = document.createElement('p');
+        formRes.textContent = result.message;
+        formRes.setAttribute('id', 'reservation_response');
+        form.closest('.movie_container').appendChild(formRes);
         if (result.success) form.remove();
     } 
     catch (error) {
@@ -212,9 +210,9 @@ async function sendReservation(event) {
 
 
 function handleSubmitMessage(){
-    const info_form = document.getElementById("info_form");
-    if(info_form) {
-        info_form.addEventListener("submit", async (event) => {
+    const infoForm = document.getElementById("info_form");
+    if(infoForm) {
+        infoForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         await submitMessage();
         });
@@ -223,20 +221,20 @@ function handleSubmitMessage(){
 
 async function submitMessage() {
 
-    const form_res = document.getElementById("info_form_res");
+    const formRes = document.getElementById("info_form_res");
     const form = document.getElementById("info_form");
-    const form_data = new FormData(form);
-    const data = Object.fromEntries(form_data.entries());
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
 
     try {
-        const json_data = JSON.stringify(data);
+        const jsonData = JSON.stringify(data);
         const response = await fetch("/api/send_message", {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: json_data
+            body: jsonData
         });
         const result = await response.json();
-        form_res.textContent = result.message;
+        formRes.textContent = result.message;
         if (result.success) form.reset();
     } 
     catch (error) {
@@ -245,38 +243,38 @@ async function submitMessage() {
 }
 
 function handleReservedArea(){
-    const register_form = document.getElementById("register_form");
-    if(register_form) register_form.addEventListener("submit", register);
+    const registerForm = document.getElementById("register_form");
+    if(registerForm) registerForm.addEventListener("submit", register);
 
-    const user_login_form = document.getElementById("user_login_form");
-    if(user_login_form) user_login_form.addEventListener("submit", login);
+    const userLoginForm = document.getElementById("user_login_form");
+    if(userLoginForm) userLoginForm.addEventListener("submit", login);
 
-    const admin_login_form = document.getElementById("admin_login_form");
-    if(admin_login_form) admin_login_form.addEventListener("submit", login);
+    const adminLoginForm = document.getElementById("admin_login_form");
+    if(adminLoginForm) adminLoginForm.addEventListener("submit", login);
 }
 
 async function register(event) {
     event.preventDefault();
     const form = document.getElementById("register_form");
-    const form_res = document.getElementById("register_form_res");
+    const formRes = document.getElementById("register_form_res");
 
-    const form_data = new FormData(form)
-    const data = Object.fromEntries(form_data.entries());
+    const formData = new FormData(form)
+    const data = Object.fromEntries(formData.entries());
     
     if(data['password'] !== data['confirm_password']) {
-        form_res.textContent = "The passwords do not match";
+        formRes.textContent = "The passwords do not match";
         return;
     }
 
     try {
-        const json_data = JSON.stringify(data);
+        const jsonData = JSON.stringify(data);
         const response = await fetch("/api/register", {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: json_data
+                body: jsonData
         });
         const result = await response.json();
-        form_res.textContent = result.message;
+        formRes.textContent = result.message;
         if(result.success) form.reset();
         const params = new URLSearchParams(window.location.search);
         const redirect = params.get('redirect');
@@ -294,30 +292,30 @@ async function login(event) {
     
     event.preventDefault();
     const form = event.target;
-    const form_res = document.getElementById(form.id.concat("_res"));
+    const formRes = document.getElementById(form.id.concat("_res"));
 
-    const form_data = new FormData(form);
-    const data = Object.fromEntries(form_data.entries());
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
 
     try {
-        const json_data = JSON.stringify(data);
+        const jsonData = JSON.stringify(data);
         let response;
 
         if (form.id === "user_login_form") {  
             response = await fetch("/api/user_login", {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: json_data
+                body: jsonData
             });
         } else if (form.id === "admin_login_form") {
             response = await fetch("/api/admin_login", {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: json_data
+                body: jsonData
             });
         }
         const result = await response.json();
-        form_res.textContent = result.message;
+        formRes.textContent = result.message;
         if (result.success && form.id === "user_login_form") {
             form.reset();
             const params = new URLSearchParams(window.location.search);
@@ -351,12 +349,12 @@ function changeLogo() {
 
 function openMenu() {
     document.getElementsByClassName("menu")[0].classList.toggle("responsive");
-    const burger_icon = document.getElementById("burger");
-    if(burger_icon.getAttribute("src") == "../images/burger_open.png") {
-        burger_icon.style.transform = "rotate(180deg)";
-        burger_icon.setAttribute("src", "../images/burger_close.png"); 
+    const burgerIcon = document.getElementById("burger");
+    if(burgerIcon.getAttribute("src") == "../images/burger_open.png") {
+        burgerIcon.style.transform = "rotate(180deg)";
+        burgerIcon.setAttribute("src", "../images/burger_close.png"); 
     } else {
-        burger_icon.style.transform = "rotate(0deg)";
-        burger_icon.setAttribute("src", "../images/burger_open.png");
+        burgerIcon.style.transform = "rotate(0deg)";
+        burgerIcon.setAttribute("src", "../images/burger_open.png");
     }
 }
