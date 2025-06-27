@@ -184,11 +184,16 @@ app.delete("/api/cancel_reservation", authenticateToken, async (req, res) => {
     const connection = await pool.promise().getConnection();
 
     try {
+        await connection.beginTransaction();
+
+        const query = 'SELECT * FROM Reservations WHERE id = ?';
+        const [reservation] = await connection.execute(query, [reservationId]);
         let success;
 
+        // Cancellazione della prenotazione
         if (role === 'user') {
             const userId = req.user.userId;
-            const query = "DELETE FROM Reservations WHERE id = ? AND user = ?";
+            const query = 'DELETE FROM Reservations WHERE id = ? AND user = ?';
             [success] = await connection.execute(query, [reservationId, userId]);
         }
         
@@ -197,11 +202,14 @@ app.delete("/api/cancel_reservation", authenticateToken, async (req, res) => {
             [success] = await connection.execute(query, [reservationId]);
         }
         
+        // Invio messaggio di avvenuta cancellazione
         if (success) {
-            return res.json({
-                success: true,
-                message: 'Reservation cancelled.'
-            });
+            const message = `Reservation ${reservation[0].id}: for ${reservation[0].videotape}, from ${reservation[0].start_date.toJSON().slice(0, 10)} to ${reservation[0].end_date.toJSON().slice(0, 10)} has been cancelled`;
+            const date = new Date().toJSON().slice(0, 10);
+            const query = `INSERT INTO Messages (first_name, last_name, email, sender, date, message) VALUES ( ?, ?, (SELECT email FROM Users WHERE id = ?), ?, ?, ?)`
+        
+            await connection.execute(query, ['-', '-', reservation[0].user, 'System', date, message]);
+
         }
         else {
             return res.json({
@@ -209,9 +217,16 @@ app.delete("/api/cancel_reservation", authenticateToken, async (req, res) => {
                 message: 'You can only cancel your own reservations.'
             });
         }
+
+        await connection.commit();
+        return res.json({
+            success: true,
+            message: 'Reservation cancelled.'
+        });
     }
     catch (error) {
-        console.log("Errore nell'eliminazione delle prenotazioni:". error);
+        await connection.rollback();
+        console.log("Errore nell'eliminazione della prenotazione:", error);
         return res.status(500).json({
             success: false,
             message: 'An error has occurred while cancelling the reservation.'
@@ -265,7 +280,7 @@ app.post("/api/send_reservation", authenticateToken, async (req, res) => {
         console.error("Errore nella prenotazione:", error);
         return res.status(500).json({
             success: false,
-            message: "Sorry! An error has occurred while reserving."
+            message: "Sorry! An error has occurred while making the reservation."
         });
     } 
     finally {
@@ -284,7 +299,7 @@ app.post("/api/send_message", async (req, res) => {
     }
     const current_date = new Date().toJSON().slice(0, 10);
 
-    const query = "INSERT INTO Messages (first_name, last_name, email, date, message) VALUES (?, ?, ?, ?, ?)";
+    const query = "INSERT INTO Messages (first_name, last_name, email, sender, date, message) VALUES (?, ?, ?, 'User', ?, ?)";
     const connection = await pool.promise().getConnection();
     try {
         await connection.execute(query, [first_name, last_name, email, current_date, message]);

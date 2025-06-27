@@ -86,7 +86,7 @@ async function showMessages() {
             const header_row = document.createElement('tr');
             table.appendChild(header_row);
 
-            const headers = ['Message ID', 'Date', 'Message'];
+            const headers = ['Message ID', 'Sender', 'Date', 'Message'];
             headers.forEach(header => {
                 const th = document.createElement('th');
                 th.textContent = header;
@@ -99,6 +99,7 @@ async function showMessages() {
                 
                 const values = [
                     message.id,
+                    message.sender === 'System' ? 'System' : 'You',
                     message.date.slice(0, 10),
                     message.message
                 ];

@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS Messages (
     first_name VARCHAR(20) NOT NULL,
     last_name VARCHAR(20),
     email VARCHAR(100) NOT NULL,
+    sender ENUM('System', 'User') NOT NULL,
     date DATE NOT NULL,
     message VARCHAR(1000) NOT NULL
 );
