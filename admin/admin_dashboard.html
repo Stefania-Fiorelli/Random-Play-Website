@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/style.css">
-    <script src="/script/script.js"></script>
+    <script src="/admin/admin_script.js"></script>
 </head>
 <body>
 
@@ -23,6 +23,15 @@
 
     <img src="/images/bangboo_counter.png">
 
+    <button type="button" onclick=logout()>Logout</button>
+
+    <section id="reservations_section">
+        <button type="button" onclick=showReservations()>Show Reservations</button>
+    </section>
+
+    <section id="messages_section">
+        <button type="button" onclick=showMessages()>Show Messages</button>
+    </section>
 
     <footer class="footer">
         <img class="footer_logo" src="/images/random_play_logo_small.png" alt="Random Play">

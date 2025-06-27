@@ -92,15 +92,31 @@ app.get("/api/get_videotapes", async (req, res) => {
      
 });
 
-// Raccolta prenotazioni dell'utente
+// Raccolta prenotazioni
 app.get("/api/get_reservations", authenticateToken, async (req, res) => {
-    //CHECK WHICH TYPE OF USER
-    const user = req.user.userId;
-    query = 'SELECT * FROM Reservations WHERE user = ?';
+    const role = req.user.role;
 
     const connection = await pool.promise().getConnection();
     try {
-        const [reservations] = await connection.execute(query, [user]);
+        let reservations;
+
+        if (role === 'user') {
+            const user = req.user.userId;
+            const query = 'SELECT * FROM Reservations WHERE user = ?';
+            [reservations] = await connection.execute(query, [user]);
+        }
+
+        if (role === 'admin') {
+            const query = 'SELECT * FROM Reservations';
+            [reservations] = await connection.execute(query);
+
+            const users_query = 'SELECT id, email FROM Users';
+            const [users] = await connection.execute(users_query);
+            reservations.forEach(reservation =>{
+                reservation.user = users.find(user => user.id === reservation.user).email;
+            });
+        }
+        
         if (reservations.length === 0 ) {
             return res.json({
                 success: false,
@@ -123,12 +139,23 @@ app.get("/api/get_reservations", authenticateToken, async (req, res) => {
 
 // Raccolta messaggi dell'utente
 app.get("/api/get_messages", authenticateToken, async (req, res) => {
-    const user = req.user.userId;
-    query = 'SELECT * FROM Messages WHERE email = (SELECT email from Users WHERE id = ?)';
+    const role = req.user.role;
 
     const connection = await pool.promise().getConnection();
     try {
-        const [messages] = await connection.execute(query, [user]);
+        let messages;
+
+        if (role === 'user') {   
+            const user = req.user.userId;
+            const query = 'SELECT * FROM Messages WHERE email = (SELECT email FROM Users WHERE id = ?)';
+            [messages] = await connection.execute(query, [user]);
+        }
+
+        if (role === 'admin') {
+            const query = 'SELECT * FROM Messages';
+            [messages] = await connection.execute(query);
+        }
+        
         if (messages.length === 0 ) {
             return res.json({
                 success: false,
@@ -150,11 +177,49 @@ app.get("/api/get_messages", authenticateToken, async (req, res) => {
 });
 
 // Cancellazione di una prenotazione
-app.post("/api/cancel_reservation", authenticateToken, async (req, res) => {
-    const reservation_id = req.body.id;
+app.delete("/api/cancel_reservation", authenticateToken, async (req, res) => {
+    const reservationId = req.body.id;
+    const role = req.user.role;
 
-    // CHECK IF USER -> can only cancel their reservations
-    // CHECK IF ADMIN -> can cancel all reservations
+    const connection = await pool.promise().getConnection();
+
+    try {
+        let success;
+
+        if (role === 'user') {
+            const userId = req.user.userId;
+            const query = "DELETE FROM Reservations WHERE id = ? AND user = ?";
+            [success] = await connection.execute(query, [reservationId, userId]);
+        }
+        
+        if (role === 'admin') {
+            const query = 'DELETE FROM Reservations WHERE id = ?';
+            [success] = await connection.execute(query, [reservationId]);
+        }
+        
+        if (success) {
+            return res.json({
+                success: true,
+                message: 'Reservation cancelled.'
+            });
+        }
+        else {
+            return res.json({
+                success: false,
+                message: 'You can only cancel your own reservations.'
+            });
+        }
+    }
+    catch (error) {
+        console.log("Errore nell'eliminazione delle prenotazioni:". error);
+        return res.status(500).json({
+            success: false,
+            message: 'An error has occurred while cancelling the reservation.'
+        });
+    }
+    finally {
+        connection.release();
+    }
 });
 
 // Prenotazione della videocassetta
@@ -189,7 +254,7 @@ app.post("/api/send_reservation", authenticateToken, async (req, res) => {
             });
         }
 
-        const query = 'INSERT INTO Reservations (user, videotape, start_date, end_date, status) VALUES (?, ?, ?, ?, true)';
+        const query = 'INSERT INTO Reservations (user, videotape, start_date, end_date) VALUES (?, ?, ?, ?)';
         await connection.execute(query, [user, videotape, start_date, end_date]);
         return res.json({
             success: true,

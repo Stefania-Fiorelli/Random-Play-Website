@@ -7,8 +7,10 @@ TO DO:
 - mobile version di tutto il corpo
 - interazioni con immagini
 - cambia tutti i nomi in camelCase
-- implementa BOTTONE logout
 - considera azione admin se loggato e prova a prenotare
+- aggiungi messaggio di cancellazione prenotazione
+- aggiungi possibilità per l'admin di aggiungere cassette al db
+- testa prenotazioni/messaggi di utenti diversi
 */
 
 body{

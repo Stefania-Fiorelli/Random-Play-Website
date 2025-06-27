@@ -24,8 +24,7 @@ CREATE TABLE IF NOT EXISTS Reservations (
     videotape VARCHAR(100) NOT NULL,
     FOREIGN KEY (videotape) REFERENCES Videotapes(title) ON UPDATE CASCADE ON DELETE CASCADE,
     start_date DATE,
-    end_date DATE,
-    status BOOLEAN
+    end_date DATE
 );
 
 CREATE TABLE IF NOT EXISTS Admins (
