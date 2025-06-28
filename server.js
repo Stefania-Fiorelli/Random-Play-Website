@@ -23,7 +23,6 @@ app.use('/reserved_area.html', (req, res, next) => {
         else if (payload.role === 'user') {
             return res.redirect('/private/user_dashboard.html');
         }
-
         next();
     } catch (error) {
         next();
@@ -54,7 +53,7 @@ app.get("/api/check_auth", authenticateToken, (req, res) => {
 
 // Raccolta delle videocassette
 app.get("/api/get_videotapes", async (req, res) => {
-    const query = "SELECT * FROM Videotapes";
+    const query = "SELECT title, image FROM Videotapes";
     const connection = await pool.promise().getConnection();
 
     try {
@@ -69,13 +68,39 @@ app.get("/api/get_videotapes", async (req, res) => {
         console.error("Errore: ", err);
         return res.status(500).json({
             success: false,
-            message: "Sorry! an error has occurred while loading the page"
+            message: "Sorry! An error has occurred while loading the page"
         })
     }
     finally {
         connection.release();
     }
      
+});
+
+// Raccolta dei dettagli di una videocassetta selezionata
+app.get("/api/get_videotape_details", async(req, res) =>{
+    const videotape = req.query.title;
+    const query = "SELECT genre, description FROM Videotapes WHERE title = ?";
+    const connection = await pool.promise().getConnection();
+
+    try{
+        const [details] = await connection.execute(query, [videotape]);
+
+        return res.json({
+            success: true,
+            details: details
+        })
+    }
+    catch (error) {
+        console.error("Errore: ", error);
+        return res.status(500).json({
+            success: false,
+            message: "Sorry! An error has occurred"
+        })
+    }
+    finally {
+        connection.release();
+    }
 });
 
 // Aggiunta di una videocassetta

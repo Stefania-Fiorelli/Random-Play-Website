@@ -30,15 +30,13 @@ window.onresize = function() {
 async function handleRent(){
     const result = await getVideotapes();
     let mainContainer = document.getElementById('videotapes_section');
-    console.log(result);
     if (result.success && result.videotapes) {
         buildRentPage(result.videotapes);
         
         const params = new URLSearchParams(window.location.search);
         const videotape = params.get('movieId');
         if (videotape) {
-            const button = document.getElementById(videotape);
-            if (button) button.click();
+            showVideotape(videotape);
         }
     }
     else {
@@ -63,45 +61,91 @@ function buildRentPage(videotapes) {
         const container = document.createElement('div');
         container.className = 'movie_container';
         videotapesContainer.appendChild(container);
+        
+        const image = document.createElement('img');
+        image.className = 'movie_image';
+        image.setAttribute('src', videotape.image);
+        container.appendChild(image);
 
         const title = document.createElement('h3');
         title.className = 'movie_title';
         title.textContent = videotape.title;
         container.appendChild(title);
 
-        
-        const image = document.createElement('img');
-        image.className = 'movie_image';
-        image.setAttribute('src', videotape.image);
-        container.appendChild(image);
-        
-        const label = document.createElement('strong');
-        label.className = 'movie_genre';
-        label.textContent = 'Genre:';
-        container.appendChild(label);
-
-        const genre = document.createElement('p');
-        genre.className = 'movie_genre';
-        genre.textContent = videotape.genre;
-        container.appendChild(genre);
-
-        const description = document.createElement('p');
-        description.className = 'movie_description';
-        description.textContent = videotape.description;
-        container.appendChild(description);
-
         const button = document.createElement('button');
-        button.className = 'movie_button';
+        button.className = 'movie-button';
         button.setAttribute('id', videotape.title);
-        button.textContent = 'Rent';
+        button.textContent = 'Details';
         container.appendChild(button);
-        button.addEventListener("click", rentVideotape)
+        button.addEventListener("click", () => showVideotape(button.id));   
     
     }
 }
 
-async function rentVideotape(event) {
-    const videotape = event.target.id;
+async function showVideotape(videotape) {
+    const openContainers = document.querySelectorAll(".movie_container.active");
+    openContainers.forEach(container => {
+        const backButton = document.getElementById('hide_details');
+        if (backButton) backButton.click();
+    });
+
+    const detailsButton = document.getElementById(videotape);
+
+    const response = await fetch(`/api/get_videotape_details?title=${encodeURIComponent(videotape)}`);
+    const result = await response.json();
+
+    if (result.success) {
+        const movieContainer = detailsButton.closest('.movie_container');
+        movieContainer.classList.add("active");
+
+        const detailsContainer = document.createElement('div');
+        detailsContainer.setAttribute('id', 'details_container');
+        movieContainer.appendChild(detailsContainer);
+
+        detailsButton.style.display = "none";
+
+        const details = result.details[0];
+
+        const label = document.createElement('strong');
+        label.className = 'movie_genre';
+        label.textContent = 'Genre:';
+        detailsContainer.appendChild(label);
+
+        const genre = document.createElement('p');
+        genre.className = 'movie_genre';
+        genre.textContent = details.genre;
+        detailsContainer.appendChild(genre);
+
+        const description = document.createElement('p');
+        description.className = 'movie_description';
+        description.textContent = details.description;
+        detailsContainer.appendChild(description);
+
+        const rentButton = document.createElement('button');
+        rentButton.setAttribute('id', 'rent_button');
+        rentButton.textContent = 'Rent';
+        detailsContainer.appendChild(rentButton);
+        rentButton.addEventListener("click", () => rentVideotape(videotape));
+
+        const backButton = document.createElement('button');
+        backButton.setAttribute('id', 'hide_details');
+        backButton.textContent = 'Back';
+        movieContainer.prepend(backButton);
+        backButton.addEventListener("click", () => {
+            detailsContainer.remove();
+            backButton.remove();
+            detailsButton.style.display = "inline-block";
+            movieContainer.classList.remove("active");
+        });
+    }
+    else {
+        alert(result.message);
+    }
+    
+}
+
+
+async function rentVideotape(videotape) {
     try {
         const response = await fetch("/api/check_auth");
         const result = await response.json();
@@ -117,6 +161,7 @@ async function rentVideotape(event) {
         }
     }
     catch (error) {
+        console.error("Errore: ", error);
         window.location.href = `/reserved_area.html?redirect=/rent.html&movieId=${videotape}`;
     }
 }
@@ -173,7 +218,8 @@ function showReservationForm(videotape) {
     cancelButton.onclick = () => form.remove();
     form.appendChild(cancelButton);
     
-    document.getElementById(videotape).closest('.movie_container').appendChild(form);
+    const detailsContainer = document.getElementById('details_container');
+    if (detailsContainer) detailsContainer.appendChild(form);
     
     // Definisco il comportamento da assumere quando il form viene inviato
     form.addEventListener('submit', sendReservation);

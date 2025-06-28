@@ -33,6 +33,18 @@ h1, h2, h3,  h4 {
     font-family: Stardos Stencil, serif;
 }
 
+h2 {
+    font-size: 3em;
+    width: 100%;
+    text-align: center;
+}
+
+.white_text {
+    color: white;
+}
+
+/*---------------------------- MENU ----------------------------*/
+
 #topnav {
     /*Stile del menu*/
     position: fixed;
@@ -81,6 +93,9 @@ h1, h2, h3,  h4 {
     border-color: #FDDD1D;
 }
 
+
+/*------------------------ PAGINA RENT ------------------------*/
+
 #videotapes_section {
     padding-top: 8em;
     background-image: url("../images/videotapes_shelf.png");
@@ -89,11 +104,19 @@ h1, h2, h3,  h4 {
     background-attachment: fixed;
 }
 
+#videotapes_container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 .movie_title {
     color: white;
 }
 
-#contacts_section, #videotapes-section {
+
+/*------------------------ PAGINA CONTACTS ------------------------*/
+
+#contacts_section {
     padding-top: 4em; /*con la dimensione standard del font lo spazio necessario sarebbe 8em, ma essendo il font di questo elemento 2em allora va dimezzato*/
     display: grid;
     grid-template-columns: 1fr 1.618fr;
@@ -120,12 +143,9 @@ h1, h2, h3,  h4 {
 #contacts_form_section, #register_form_section {
     background-color: #FDDD1D;
     text-align: center;
-    padding: 2em;
+    padding: 5em;
 }
 
-#contacts_form_section h2, #register_form_section h2 {
-    font-size: 3em;
-}
 
 #contacts_form_section p, form p {
     width: 100%;
@@ -175,8 +195,8 @@ form {
     width: 46%; 
 }
 
-#box_message textarea {
-    height: 5em;
+.input_box textarea {
+    min-height: 5em;
     resize: vertical;
 }
 
@@ -204,6 +224,7 @@ form {
     padding-top: 8em;
 }
 
+/*---------------------------- FOOTER ----------------------------*/
 
 .footer {
     border-top: 3px solid #FDDD1D;
