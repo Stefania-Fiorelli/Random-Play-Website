@@ -7,6 +7,8 @@ TO DO:
 - mobile version di tutto il corpo
 - interazioni con immagini
 - testa prenotazioni/messaggi di utenti diversi
+- modalità responsive reserved_area 
+- DIMENSIONI POPUP FORM LOGIN
 - la cassetta di cui stanno venendo visualizzati i dettagli è sempre postata in  testa alle altre. DECIDI COSA FARE 
 */
 
@@ -468,7 +470,6 @@ form {
     padding: 2em;
     border-radius: 15px;
     width: 30%;
-    height: 35%;
     
     opacity: 0;
     transform: scale(0.8);
@@ -547,7 +548,9 @@ form {
     padding: 0.5em;
 }
 
-@media screen and (max-width:900px) {
+@media screen and (max-width:920px) {
+
+    /*---------------------------- MENU ----------------------------*/
 
     .topnav_logo {
         height: 3em;
@@ -592,6 +595,43 @@ form {
         padding: 1em 0em;
         max-height: 200%;
     }
+
+    .input_box.box_name {
+        width: 100%;
+    }
+
+    /*---------------------------- PAGINA RESERVED AREA ----------------------------*/
+
+    #register_form_section {
+        flex-direction: column-reverse;
+    }
+
+    #register_form_section img, #register_form_div {
+        width: 100%;
+    }
+
+    #user_login_line {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+    }
+
+    #user_login_line p {
+        padding: 0.5em;
+        margin: 0;
+    }
+
+    .popup_box {
+        width: 80%;
+    }
+
+    .back_button {
+        position: static;
+        font-size: 1.5em;
+        margin: auto;
+    }
+
+    /*---------------------------- FOOTER ----------------------------*/
 
     #footer_menu {
         display: none;
