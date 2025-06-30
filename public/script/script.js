@@ -36,7 +36,8 @@ async function handleRent(){
         const params = new URLSearchParams(window.location.search);
         const videotape = params.get('movieId');
         if (videotape) {
-            showVideotape(videotape);
+            await showVideotape(videotape);
+            showReservationForm(videotape);
         }
     }
     else {
@@ -67,16 +68,20 @@ function buildRentPage(videotapes) {
         image.setAttribute('src', videotape.image);
         container.appendChild(image);
 
+        const div = document.createElement('div');
+        div.className = 'movie_overlay';
+        container.appendChild(div);
+
         const title = document.createElement('h3');
         title.className = 'movie_title';
         title.textContent = videotape.title;
-        container.appendChild(title);
+        div.appendChild(title);
 
         const button = document.createElement('button');
-        button.className = 'movie-button';
+        button.className = 'movie_button';
         button.setAttribute('id', videotape.title);
         button.textContent = 'Details';
-        container.appendChild(button);
+        div.appendChild(button);
         button.addEventListener("click", () => showVideotape(button.id));   
     
     }
@@ -95,9 +100,12 @@ async function showVideotape(videotape) {
     const result = await response.json();
 
     if (result.success) {
+        // Aggiunge la classe active per definirne lo stile nel file CSS
         const movieContainer = detailsButton.closest('.movie_container');
         movieContainer.classList.add("active");
 
+
+        // Costruisce la pagina aggiungendo i dettagli richiesti e i bottoni con le rispettive funzioni
         const detailsContainer = document.createElement('div');
         detailsContainer.setAttribute('id', 'details_container');
         movieContainer.appendChild(detailsContainer);
@@ -106,15 +114,12 @@ async function showVideotape(videotape) {
 
         const details = result.details[0];
 
+        const genreLine = document.createElement('p');
         const label = document.createElement('strong');
-        label.className = 'movie_genre';
         label.textContent = 'Genre:';
-        detailsContainer.appendChild(label);
-
-        const genre = document.createElement('p');
-        genre.className = 'movie_genre';
-        genre.textContent = details.genre;
-        detailsContainer.appendChild(genre);
+        genreLine.appendChild(label);
+        genreLine.appendChild(document.createTextNode(' ' + details.genre));
+        detailsContainer.appendChild(genreLine);
 
         const description = document.createElement('p');
         description.className = 'movie_description';
@@ -137,6 +142,7 @@ async function showVideotape(videotape) {
             detailsButton.style.display = "inline-block";
             movieContainer.classList.remove("active");
         });
+
     }
     else {
         alert(result.message);
@@ -167,10 +173,15 @@ async function rentVideotape(videotape) {
 }
 
 function showReservationForm(videotape) {
+    // Nasconde il bottone per aprire il form
+    const rentButton = document.getElementById('rent_button');
+    if (rentButton) rentButton.style.display = "none";
 
+    // Rimuove eventuali form già esistenti
     const oldForm = document.getElementById('reservation_form');
     if (oldForm) oldForm.remove();
 
+    // Crea un form
     const form = document.createElement('form');
     form.id = 'reservation_form';
 
@@ -205,18 +216,23 @@ function showReservationForm(videotape) {
     labelEnd.appendChild(inputEnd);
     form.appendChild(labelEnd);
 
+    // Bottone annulla
+    const cancelButton = document.createElement('button');
+    cancelButton.type = 'button';
+    cancelButton.textContent = 'Cancel';
+    cancelButton.onclick = () => {
+        form.remove();
+        rentButton.style.display = "inline-block";
+    }
+    form.appendChild(cancelButton);
+
     // Bottone conferma
     const reserveButton = document.createElement('button');
     reserveButton.type = 'submit';
     reserveButton.textContent = 'Reserve';
     form.appendChild(reserveButton)
 
-    // Bottone annulla
-    const cancelButton = document.createElement('button');
-    cancelButton.type = 'button';
-    cancelButton.textContent = 'Cancel';
-    cancelButton.onclick = () => form.remove();
-    form.appendChild(cancelButton);
+
     
     const detailsContainer = document.getElementById('details_container');
     if (detailsContainer) detailsContainer.appendChild(form);
