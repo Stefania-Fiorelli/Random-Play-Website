@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/style.css">
+    <link rel="icon" href="/images/random_play_logo_small.png" sizes="any"/>
     <script src="/script/script.js"></script>
 </head>
 <body>
@@ -21,70 +22,90 @@
     </nav>
 
     <section id="register_form_section">
-        <h2>Register</h2>
-        <form id="register_form" method="POST">
-            <div class="input_box box_name">
-                <input type="text" name="first_name" required>
-                <label for="first_name">First Name</label>
-            </div>
+        <img src="/images/counter.png" alt="A Bangboo standing behind the shop's counter">
+
+        <div id="register_form_div">
+            <h2>Register</h2>
+            <form id="register_form" method="POST">
+                <div class="input_box box_name">
+                    <input type="text" name="first_name" required>
+                    <label for="first_name">First Name</label>
+                </div>
+                
+                <div class="input_box box_name">
+                    <input type="text" name="last_name">
+                    <label for="last_name">Last Name</label>
+                </div>
             
-            <div class="input_box box_name">
-                <input type="text" name="last_name">
-                <label for="last_name">Last Name</label>
-            </div>
-        
-            <div class="input_box">
-                <input type="email" name="email" required>
-                <label for="email">E-mail</label>
+                <div class="input_box">
+                    <input type="email" name="email" required>
+                    <label for="email">E-mail</label>
+                </div>
+
+                <div class="input_box">
+                    <input type="password" id="password" name="password" required>
+                    <label for="password">Password</label>
+                </div>
+
+                <div class="input_box">
+                    <input type="password" id="password" name="confirm_password" required>
+                    <label for="confirm_password">Confirm Password</label>
+                </div>
+                
+                <p class="form_res" id="register_form_res"></p>
+                <button type="submit" class="form_button" value="Submit">Register</button>
+            </form>
+
+            <div id="user_login_line">
+                <p>Already have an account?</p>
+                <button id="open_user_login" onclick="showLogin('user_login_overlay')">Log In</button>
             </div>
 
-            <div class="input_box">
-                <input type="password" id="password" name="password" required>
-                <label for="password">Password</label>
-            </div>
-
-            <div class="input_box">
-                <input type="password" id="password" name="confirm_password" required>
-                <label for="confirm_password">Confirm Password</label>
-            </div>
-            
-            <p class="form_res" id="register_form_res"></p>
-            <button type="submit" class="access_button" value="Submit">Register</button>
-        </form>
-
-        <h2>Log In</h2>
-        <form id="user_login_form" method="POST">
-            <div class="input_box">
-                <input type="email" name="email" required>
-                <label for="email">E-mail</label>
-            </div>
-
-            <div class="input_box">
-                <input type="password" id="password" name="password" required>
-                <label for="password">Password</label>
-            </div>
-            
-            <p class="form_res" id="user_login_form_res"></p>
-            <button type="submit" class="access_button" value="Submit">Log In</button>
-        </form>
-
-        <h2>ADMIN Log In</h2>
-        <form id="admin_login_form" method="POST">
-            <div class="input_box">
-                <input type="text" name="admin" required>
-                <label for="admin">Admin</label>
-            </div>
-
-            <div class="input_box">
-                <input type="password" id="password" name="password" required>
-                <label for="password">Password</label>
-            </div>
-            
-            <p class="form_res" id="admin_login_form_res"></p>
-            <button type="submit" class="access_button" value="Submit">Log In</button>
-        </form>
+            <a onclick="showLogin('admin_login_overlay')"">Admin Log In</a>
+        </div>    
     </section>
 
+    <div class="popup_overlay" id="user_login_overlay">
+        <div class="popup_box">
+            <button class="back_button" onclick="showLogin('user_login_overlay')">Back</button>
+            <h2>Log In</h2>
+            <form id="user_login_form" method="POST">
+                <div class="input_box">
+                    <input type="email" name="email" required>
+                    <label for="email">E-mail</label>
+                </div>
+
+                <div class="input_box">
+                    <input type="password" id="password" name="password" required>
+                    <label for="password">Password</label>
+                </div>
+                
+                <p class="form_res" id="user_login_form_res"></p>
+                <button type="submit" class="form_button" value="Submit">Log In</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="popup_overlay" id="admin_login_overlay">
+        <div class="popup_box">
+            <button class="back_button" onclick="showLogin('admin_login_overlay')">Back</button>
+            <h2>Admin Log In</h2>
+            <form id="admin_login_form" method="POST">
+                <div class="input_box">
+                    <input type="text" name="admin" required>
+                    <label for="admin">Admin</label>
+                </div>
+
+                <div class="input_box">
+                    <input type="password" id="password" name="password" required>
+                    <label for="password">Password</label>
+                </div>
+                
+                <p class="form_res" id="admin_login_form_res"></p>
+                <button type="submit" class="form_button" value="Submit">Log In</button>
+            </form>
+        </div>
+    </div>
 
 
     <footer class="footer">
@@ -113,8 +134,8 @@
         </div>
 
         <div class="footer_column" id="socials">
-            <img class="footer_icons" src="/images/instagram.png" alt="Instagram">
-            <img class="footer_icons" src="/images/twitter.png"  alt= "X">
+            <a href="https://www.instagram.com/zzz.official.en/"><img class="footer_icons" src="/images/instagram.png" alt="Instagram"></aa>
+            <a href="https://x.com/ZZZ_EN"><img class="footer_icons" src="/images/twitter.png"  alt= "X"></a>
         </div>
     </footer>
 </body>

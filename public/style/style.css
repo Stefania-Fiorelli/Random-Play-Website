@@ -7,6 +7,7 @@ TO DO:
 - mobile version di tutto il corpo
 - interazioni con immagini
 - testa prenotazioni/messaggi di utenti diversi
+- la cassetta di cui stanno venendo visualizzati i dettagli è sempre postata in  testa alle altre. DECIDI COSA FARE 
 */
 
 body{
@@ -133,8 +134,8 @@ button {
 
 .movie_image {
     vertical-align: top;
+    transition: all 0.2s ease-in;
 }
-
 
 .movie_title {
     color: white;
@@ -194,15 +195,25 @@ button {
     align-items: center;
     justify-content: space-evenly;
 
-    padding: 3% 0;
+    padding: 2% 0;
     margin: 0 5%;
     background-color: #0000009c;
     border-radius: 10px;
     border: dashed 2px white;
 }
 
-.movie_container.active .movie_image{
-    width: 20%;
+.movie_container.active .movie_title {
+    font-size: 3em;
+    padding: 0.5em 0;
+}
+
+.movie_container.active .movie_image {
+    height: 95%;
+    transition: transform ease-in 0.4s;
+}
+
+.movie_container.active .movie_image:hover {
+    transform: scale(1.05);
 }
 
 #rent_button, .movie_container.active button:nth-of-type(2) {
@@ -224,11 +235,9 @@ button {
     text-align: left;
 }
 
-
 #hide_details {
     align-self: flex-start;
 }
-
 
 .movie_container.active p, .movie_container.active form, #rent_button, #hide_details {
     font-size: 1.5em;
@@ -293,12 +302,15 @@ button {
     width: 100%;
 }
 
-#contacts_form_section, #register_form_section {
+#contacts_form_section {
     background-color: #FDDD1D;
     text-align: center;
     padding: 5em;
 }
 
+#info_form {
+    margin: auto;
+}
 
 #contacts_form_section p, form p {
     width: 100%;
@@ -316,7 +328,6 @@ form {
     align-items: center;
     width: 50%;
     padding: 1em;
-    margin: auto; /*centra orizzontalmente il form*/
 }
 
 .input_box {
@@ -353,7 +364,7 @@ form {
     resize: vertical;
 }
 
-.access_button {
+.form_button, #open_user_login {
     background-color: #32323200;
     border: #323232 solid 2px;
 
@@ -363,7 +374,7 @@ form {
     margin: auto;
 }
 
-.access_button:hover {
+.form_button:hover, #open_user_login:hover {
     background-color: #323232;
     border: #323232 solid 2px;
 
@@ -382,8 +393,120 @@ form {
     background-position: center;
 }
 
+
+
+/*---------------------------- PAGINA RESERVED AREA ----------------------------*/
+
 #register_form_section {
+    background-color: #FDDD1D;
     padding-top: 8em;
+    display: flex;
+    flex-direction: row;
+}
+
+#register_form_section img {
+    width: 50%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: left;
+}
+
+#register_form_div {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#register_form {
+    width: 80%;
+}
+
+#register_form_section p {
+    font-size: 1.5em;
+    padding: 0.5em;
+    color: #323232;
+}
+
+#user_login_line {
+    width: fit-content;
+    padding: 2em;
+}
+
+#register_form_section a {
+    font-size: 1em;
+    padding: 0.5em;
+    color: #323232;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.popup_overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #32323242;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.popup_box {
+    position: absolute;
+    top:30%;
+    
+    background-color: #FDDD1D;
+    border: dashed #323232 3px;
+    box-shadow: 0 0 20px #3232326c;
+    text-align: center;
+    
+    padding: 2em;
+    border-radius: 15px;
+    width: 30%;
+    height: 35%;
+    
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+#user_login_form, #admin_login_form {
+    margin: auto;
+}
+
+.popup_overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.popup_overlay.active .popup_box {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.3s ease;
+}
+
+.back_button {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    font-size: 1em;
+
+    background-color: #32323200;
+    color: #323232;
+    border: solid #323232 2px;
+}
+
+.back_button:hover {
+    background-color: #323232;
+    color: white;
+}
+
+#user_login_form, #admin_login_form {
+    width: 90%;
 }
 
 /*---------------------------- FOOTER ----------------------------*/

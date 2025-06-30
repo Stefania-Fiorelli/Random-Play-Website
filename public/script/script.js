@@ -104,6 +104,11 @@ async function showVideotape(videotape) {
         const movieContainer = detailsButton.closest('.movie_container');
         movieContainer.classList.add("active");
 
+        window.scroll(0,100);
+
+        // Sposta in cima la videocassetta di cui si stanno visualizzando i dettagli
+        const videotapesContainer = document.getElementById('videotapes_container');
+        videotapesContainer.prepend(movieContainer);
 
         // Costruisce la pagina aggiungendo i dettagli richiesti e i bottoni con le rispettive funzioni
         const detailsContainer = document.createElement('div');
@@ -113,6 +118,9 @@ async function showVideotape(videotape) {
         detailsButton.style.display = "none";
 
         const details = result.details[0];
+
+        const movieTitle = movieContainer.querySelector('.movie_title');
+        detailsContainer.prepend(movieTitle);
 
         const genreLine = document.createElement('p');
         const label = document.createElement('strong');
@@ -141,6 +149,8 @@ async function showVideotape(videotape) {
             backButton.remove();
             detailsButton.style.display = "inline-block";
             movieContainer.classList.remove("active");
+            movieContainer.querySelector('.movie_overlay').prepend(movieTitle);
+            //location.reload();
         });
 
     }
@@ -397,6 +407,11 @@ async function login(event) {
     catch (error) {
         console.error("Errore:", error);
     }
+}
+
+function showLogin(overlayId) {
+    const overlay = document.getElementById(overlayId);
+    overlay.classList.toggle('active');
 }
 
 function changeLogo() {
