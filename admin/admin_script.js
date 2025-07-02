@@ -145,7 +145,7 @@ async function showReservations() {
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
 
-            const headers = ['Reservation ID', 'Videotape', 'Start', 'End', 'Cancel Reservation'];
+            const headers = ['Reservation ID', 'User', 'Videotape', 'Start', 'End', 'Cancel Reservation'];
             headers.forEach(header => {
                 const th = document.createElement('th');
                 th.textContent = header;
@@ -154,12 +154,15 @@ async function showReservations() {
 
             for (let reservation of result.reservations) {
                 const row = document.createElement('tr');
+                
                 const values = [
                     reservation.id,
+                    reservation.user,
                     reservation.videotape,
                     reservation.start_date.slice(0, 10),
                     reservation.end_date.slice(0, 10)
                 ];
+
                 values.forEach(value => {
                     const td = document.createElement('td');
                     td.textContent = value;
@@ -231,7 +234,7 @@ async function showMessages() {
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
 
-            const headers = ['Message ID', 'Sender', 'Date', 'Message'];
+            const headers = ['Message ID', 'Sender','Email', 'First Name', 'Last Name', 'Date', 'Message'];
             headers.forEach(header => {
                 const th = document.createElement('th');
                 th.textContent = header;
@@ -240,12 +243,17 @@ async function showMessages() {
 
             for (let message of result.messages) {
                 const row = document.createElement('tr');
+                
                 const values = [
                     message.id,
-                    message.sender === 'System' ? 'System' : 'You',
+                    message.sender,
+                    message.email,
+                    message.first_name,
+                    message.last_name,
                     message.date.slice(0, 10),
                     message.message
                 ];
+
                 values.forEach(value => {
                     const td = document.createElement('td');
                     td.textContent = value;
