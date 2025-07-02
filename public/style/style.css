@@ -8,7 +8,6 @@ TO DO:
 - interazioni con immagini
 - testa prenotazioni/messaggi di utenti diversi
 - la cassetta di cui stanno venendo visualizzati i dettagli è sempre postata in  testa alle altre. DECIDI COSA FARE 
-- CONTROLLA TOKEN UTENTE/ADMIN
 - TESTA SCADENZA TOKEN
 */
 
@@ -53,6 +52,27 @@ button {
     transition: all 0.2s ease-in;
 }
 
+table th {
+    border-bottom: #494646 solid 2px;
+}
+
+table td, table th {
+    padding: 0.3em;
+}
+
+table button {
+    width: 25%;
+}
+
+table td:last-of-type {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+table tr:nth-of-type(even) {
+    background-color: #494646;
+}
 
 .white_text {
     color: white;
@@ -191,6 +211,11 @@ button {
 
 
 /*      Proprietà della cassetta di cui vengono visualizzati i dettagli     */
+
+#videotapes_section h2 {
+    color: white;
+}
+
 .movie_container.active {
     display: flex;
     flex-direction: row;
@@ -395,8 +420,6 @@ form {
     background-position: center;
 }
 
-
-
 /*---------------------------- PAGINA RESERVED AREA ----------------------------*/
 
 #register_form_section {
@@ -530,9 +553,8 @@ form {
 }
 
 .res_area_section {
-    padding-top: 4em;
     width: 50%;  
-    aspect-ratio: 1 / 1;
+    height: 100vh;
     position: relative;
     overflow: hidden;
 
@@ -552,7 +574,7 @@ form {
     transition: all 0.2s ease-in-out;
 }
 
-#messages_section img:hover {
+#messages_section img:hover, #insert_videotapes_section img:hover {
     filter: grayscale(0%);
 }
 
@@ -591,7 +613,6 @@ form {
 
 .res_area_section.active {
     width: 100%;
-    aspect-ratio: 16 / 6;
     background-size: cover;
 
     display: flex;
@@ -624,13 +645,13 @@ form {
     font-size: 1.5em;
 }
 
-#res_area_back_button, .res_area_section.active table button {
+#res_area_back_button, .res_area_section.active table button, #admin_dashboard #insert_videotapes_section.active button {
     background-color: #FDDD1D;
     border: #FDDD1D solid 2px;
     color: #323232;
 }
 
-#res_area_back_button:hover, .res_area_section.active table button:hover {
+#res_area_back_button:hover, .res_area_section.active table button:hover, #admin_dashboard #insert_videotapes_section.active button:hover {
     background-color: #32323200;
     color: #FDDD1D;
 }
@@ -646,26 +667,35 @@ form {
     box-shadow: 5px 5px 5px #32323295;
 }
 
-table th {
-    border-bottom: #494646 solid 2px;
-}
-
-table td, table th {
-    padding: 0.3em;
-}
-
-table button {
-    width: 25%;
-}
-
-table td:last-of-type {
+#admin_dashboard {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: row;
 }
 
-table tr:nth-of-type(even) {
-    background-color: #494646;
+#admin_dashboard section {
+    width: 33%;
+}
+
+#admin_dashboard .res_area_section.active {
+    width: 100%;
+}
+
+#admin_dashboard #insert_videotapes_section.active {
+    background-image: url('/admin/images/staff.png');
+}
+
+#admin_dashboard #reservations_section.active {
+    background-image: url('/admin/images/reservations.png');
+}
+
+#admin_dashboard #messages_section.active {
+    background-image: url('/admin/images/messages.png');
+}
+
+#admin_dashboard #insert_videotapes_section.active button {
+    font-size: 1.5em;
+    margin: auto;
+    margin-top: 0.5em;
 }
 
 /*---------------------------- FOOTER ----------------------------*/

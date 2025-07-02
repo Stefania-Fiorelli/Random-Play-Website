@@ -7,14 +7,37 @@ window.onresize = function() {
 }
 
 async function showInsertVideotape() {
-    const section = document.getElementById('insert_videotapes_section');
+    const insertVideotapesSection = document.getElementById('insert_videotapes_section');
+    insertVideotapesSection.classList.add("active");
+
+    const messagesSection = document.getElementById('messages_section');
+    messagesSection.classList.add("inactive");
+
+    const reservationsSection = document.getElementById('reservations_section');
+    reservationsSection.classList.add("inactive");
 
     const oldForm = document.getElementById('insert_videotapes_form');
     if (oldForm) oldForm.remove();
+
+    const oldBackButton = document.getElementById('res_area_back_button');
+    if (oldBackButton) oldBackButton.remove();
+
+    const backButton = document.createElement('button');
+    backButton.setAttribute('id', 'res_area_back_button');
+    backButton.textContent = 'Back';
+    insertVideotapesSection.appendChild(backButton);
     
     const form = document.createElement('form');
     form.id = 'insert_videotapes_form';
-    section.appendChild(form);
+    insertVideotapesSection.appendChild(form);
+
+    backButton.addEventListener('click', () => {
+        form.remove();
+        insertVideotapesSection.classList.remove("active");
+        messagesSection.classList.remove("inactive");
+        reservationsSection.classList.remove("inactive");
+        backButton.remove();
+    });
 
     const values  = [['Title', 100], ['Genre', 20], ['Description', 1000], ['Cover', 200]];
     for (let value of values) {
@@ -93,6 +116,9 @@ async function showReservations() {
             const messagesSection = document.getElementById('messages_section');
             messagesSection.classList.add("inactive");
 
+            const insertVideotapesSection = document.getElementById('insert_videotapes_section');
+            insertVideotapesSection.classList.add("inactive");
+
             const oldBackButton = document.getElementById('res_area_back_button');
             if (oldBackButton) oldBackButton.remove();
 
@@ -112,6 +138,7 @@ async function showReservations() {
                 table.remove();
                 reservationsSection.classList.remove("active");
                 messagesSection.classList.remove("inactive");
+                insertVideotapesSection.classList.remove("inactive");
                 backButton.remove();
             });
 
@@ -175,6 +202,9 @@ async function showMessages() {
             const reservationsSection = document.getElementById('reservations_section');
             reservationsSection.classList.add('inactive');
 
+            const insertVideotapesSection = document.getElementById('insert_videotapes_section');
+            insertVideotapesSection.classList.add("inactive");
+
             const oldBackButton = document.getElementById('res_area_back_button');
             if (oldBackButton) oldBackButton.remove();
 
@@ -194,6 +224,7 @@ async function showMessages() {
                 table.remove();
                 messagesSection.classList.remove("active");
                 reservationsSection.classList.remove("inactive");
+                insertVideotapesSection.classList.remove("inactive");
                 backButton.remove();
             });
 
