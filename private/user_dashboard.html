@@ -23,15 +23,18 @@
 
     <button class="logout_button" type="button" onclick=logout()>Logout</button>
 
-    <section class="res_area_section" id="reservations_section">
-        <img src="/private/images/reservations.png" alt="Image of the shop's window">
-        <button class="res_area_button" type="button" onclick=showReservations()>Show Reservations</button>
-    </section>
+    <div class="dashboard" id="user_dashboard">
+        <section class="res_area_section" id="reservations_section">
+            <img src="/private/images/reservations.png" alt="Image of the shop's window">
+            <button class="res_area_button" type="button" onclick=showReservations()>Show Reservations</button>
+        </section>
 
-    <section class="res_area_section" id="messages_section">
-        <img src="/private/images/messages.png" alt="Photo inside of the shop, showing a corner">
-        <button class="res_area_button" type="button" onclick=showMessages()>Show Messages</button>
-    </section>
+        <section class="res_area_section" id="messages_section">
+            <img src="/private/images/messages.png" alt="Photo inside of the shop, showing a corner">
+            <button class="res_area_button" type="button" onclick=showMessages()>Show Messages</button>
+        </section>
+    </div>
+    
 
     <footer class="footer">
         <img class="footer_logo" src="/images/random_play_logo_small.png" alt="Random Play">

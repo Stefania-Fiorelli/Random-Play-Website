@@ -67,6 +67,7 @@ async function showInsertVideotape() {
 
     const button = document.createElement('button');
     button.type = 'submit';
+    button.setAttribute('id', 'insert_button');
     button.textContent = 'Insert Videotape';
     form.appendChild(button);
 

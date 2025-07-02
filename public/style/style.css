@@ -52,6 +52,16 @@ button {
     transition: all 0.2s ease-in;
 }
 
+table {
+    font-size: 1.5em;
+    background-color: #323232;
+    
+    border-top: white dashed 10px;
+    border-bottom: white dashed 10px;
+    border-collapse: collapse;
+    box-shadow: 5px 5px 5px #32323295;
+}
+
 table th {
     border-bottom: #494646 solid 2px;
 }
@@ -552,13 +562,27 @@ form {
     color: #FDDD1D;
 }
 
+.dashboard {
+    padding-top: 8em;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+#user_dashboard section {
+    width: 50%; 
+}
+
+#admin_dashboard section {
+    width: 33%;
+}
+
 .res_area_section {
-    width: 50%;  
     height: 100vh;
     position: relative;
     overflow: hidden;
 
-    text-align: center; 
+    text-align: center;
 }
 
 .res_area_section img {
@@ -580,14 +604,6 @@ form {
 
 #reservations_section img:hover {
     filter: grayscale(10%);
-}
-
-#reservations_section {
-    float: left;
-}
-
-#messages_section {
-    float: right;
 }
 
 .res_area_button {
@@ -626,57 +642,15 @@ form {
     display: none;
 }
 
-#messages_section.active {
+#user_dashboard #messages_section.active {
     background-image: url('/private/images/messages.png');
 }
 
-#reservations_section.active {
+#user_dashboard #reservations_section.active {
     background-image: url('/private/images/reservations.png');
 }
 
-.res_area_section.active .res_area_button {
-    display: none;
-}
-
-#res_area_back_button {
-    position: absolute;
-    top: 6em;
-    left: 0.5em;
-    font-size: 1.5em;
-}
-
-#res_area_back_button, .res_area_section.active table button, #admin_dashboard #insert_videotapes_section.active button {
-    background-color: #FDDD1D;
-    border: #FDDD1D solid 2px;
-    color: #323232;
-}
-
-#res_area_back_button:hover, .res_area_section.active table button:hover, #admin_dashboard #insert_videotapes_section.active button:hover {
-    background-color: #32323200;
-    color: #FDDD1D;
-}
-
-.res_area_section.active table {
-    width: 80%;
-    font-size: 1.5em;
-    background-color: #323232;
-    
-    border-top: white dashed 10px;
-    border-bottom: white dashed 10px;
-    border-collapse: collapse;
-    box-shadow: 5px 5px 5px #32323295;
-}
-
-#admin_dashboard {
-    display: flex;
-    flex-direction: row;
-}
-
-#admin_dashboard section {
-    width: 33%;
-}
-
-#admin_dashboard .res_area_section.active {
+#user_dashboard .res_area_section.active, #admin_dashboard .res_area_section.active {
     width: 100%;
 }
 
@@ -692,11 +666,39 @@ form {
     background-image: url('/admin/images/messages.png');
 }
 
-#admin_dashboard #insert_videotapes_section.active button {
+.res_area_section.active .res_area_button {
+    display: none;
+}
+
+#insert_button {
     font-size: 1.5em;
     margin: auto;
     margin-top: 0.5em;
 }
+
+#res_area_back_button {
+    margin-top: 0;
+    position: absolute;
+    top: 0.5em;
+    left: 1%;
+    font-size: 1.5em;
+}
+
+#res_area_back_button, table button, #insert_button {
+    background-color: #FDDD1D;
+    border: #FDDD1D solid 2px;
+    color: #323232;
+}
+
+#res_area_back_button:hover, table button:hover, #insert_button:hover {
+    background-color: #32323200;
+    color: #FDDD1D;
+}
+
+.res_area_section.active table {
+    width: 80%;
+}
+
 
 /*---------------------------- FOOTER ----------------------------*/
 
