@@ -58,10 +58,10 @@
 
             <div id="user_login_line">
                 <p>Already have an account?</p>
-                <button id="open_user_login" onclick="showLogin('user_login_overlay')">Log In</button>
+                <button id="open_user_login" onclick="showLogin('user_login_overlay', 'user_login_form')">Log In</button>
             </div>
 
-            <a onclick="showLogin('admin_login_overlay')"">Admin Log In</a>
+            <a onclick="showLogin('admin_login_overlay', 'admin_login_form')"">Admin Log In</a>
         </div>    
     </section>
 
@@ -81,7 +81,7 @@
                 
                 <p class="form_res" id="user_login_form_res"></p>
 
-                <button class="back_button" onclick="showLogin('user_login_overlay')">Back</button>
+                <button class="back_button" onclick="showLogin('user_login_overlay', 'user_login_form')">Back</button>
                 <button type="submit" class="form_button" value="Submit">Log In</button>
             </form>
         </div>
@@ -103,7 +103,7 @@
                 
                 <p class="form_res" id="admin_login_form_res"></p>
 
-                <button class="back_button" onclick="showLogin('admin_login_overlay')">Back</button>
+                <button class="back_button" onclick="showLogin('admin_login_overlay', 'admin_login_form')">Back</button>
                 <button type="submit" class="form_button" value="Submit">Log In</button>
             </form>
         </div>

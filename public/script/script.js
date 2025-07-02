@@ -265,6 +265,9 @@ async function sendReservation(event) {
             headers: {'Content-Type': 'application/json'},
             body: jsonData
         });
+        if (response.status === 401) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
 
         const oldRes = document.getElementById('reservation_response')
@@ -361,7 +364,6 @@ async function register(event) {
 }
 
 async function login(event) {
-    
     event.preventDefault();
     const form = event.target;
     const formRes = document.getElementById(form.id.concat("_res"));
@@ -409,7 +411,10 @@ async function login(event) {
     }
 }
 
-function showLogin(overlayId) {
+function showLogin(overlayId, formId) {
+    const form = document.getElementById(formId);
+    if (form) form.reset();
+
     const overlay = document.getElementById(overlayId);
     overlay.classList.toggle('active');
 }
@@ -418,20 +423,21 @@ function changeLogo() {
     const img = document.getElementsByClassName("topnav_logo")[0];
     img.setAttribute("alt", "Random Play");
     if(window.innerWidth <= 900) {
-        img.setAttribute("src", "../images/random_play_logo_small.png");
+        img.setAttribute("src", "/images/random_play_logo_small.png");
     } else {
-        img.setAttribute("src", "../images/random_play_logo.png");
+        img.setAttribute("src", "/images/random_play_logo.png");
     }
 }
 
 function openMenu() {
     document.getElementsByClassName("menu")[0].classList.toggle("responsive");
+    
     const burgerIcon = document.getElementById("burger");
-    if(burgerIcon.getAttribute("src") == "../images/burger_open.png") {
+    if(burgerIcon.getAttribute("src") == "/images/burger_open.png") {
         burgerIcon.style.transform = "rotate(180deg)";
-        burgerIcon.setAttribute("src", "../images/burger_close.png"); 
+        burgerIcon.setAttribute("src", "/images/burger_close.png"); 
     } else {
         burgerIcon.style.transform = "rotate(0deg)";
-        burgerIcon.setAttribute("src", "../images/burger_open.png");
+        burgerIcon.setAttribute("src", "/images/burger_open.png");
     }
 }

@@ -7,9 +7,9 @@ TO DO:
 - mobile version di tutto il corpo
 - interazioni con immagini
 - testa prenotazioni/messaggi di utenti diversi
-- modalità responsive reserved_area 
-- DIMENSIONI POPUP FORM LOGIN
 - la cassetta di cui stanno venendo visualizzati i dettagli è sempre postata in  testa alle altre. DECIDI COSA FARE 
+- CONTROLLA TOKEN UTENTE/ADMIN
+- TESTA SCADENZA TOKEN
 */
 
 body{
@@ -510,9 +510,168 @@ form {
     width: 90%;
 }
 
+/*---------------------------- USER/ADMIN DASHBOARD ----------------------------*/
+
+.logout_button {
+    position: fixed;
+    z-index: 2;
+    top: 9em;
+    right: 1%;
+    font-size: 1em;
+
+    border: white solid 2px;
+    background-color: #32323200;
+    color: white;
+}
+
+.logout_button:hover {
+    border-color: #FDDD1D;
+    color: #FDDD1D;
+}
+
+.res_area_section {
+    padding-top: 4em;
+    width: 50%;  
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+
+    text-align: center; 
+}
+
+.res_area_section img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    filter: grayscale(80%);
+    transition: all 0.2s ease-in-out;
+}
+
+#messages_section img:hover {
+    filter: grayscale(0%);
+}
+
+#reservations_section img:hover {
+    filter: grayscale(10%);
+}
+
+#reservations_section {
+    float: left;
+}
+
+#messages_section {
+    float: right;
+}
+
+.res_area_button {
+    position: relative;
+    z-index: 1;
+    top: 50%;
+
+    font-size: 1.5em;
+
+    border: #FDDD1D solid 2px;
+    background-color: #FDDD1D;
+    color: #323232;
+}
+
+.res_area_button:hover {
+    background-color: #32323200;
+    color: #FDDD1D;
+}
+
+.res_area_section.inactive {
+    display: none;
+}
+
+.res_area_section.active {
+    width: 100%;
+    aspect-ratio: 16 / 6;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.res_area_section.active img {
+    display: none;
+}
+
+#messages_section.active {
+    background-image: url('/private/images/messages.png');
+}
+
+#reservations_section.active {
+    background-image: url('/private/images/reservations.png');
+}
+
+.res_area_section.active .res_area_button {
+    display: none;
+}
+
+#res_area_back_button {
+    position: absolute;
+    top: 6em;
+    left: 0.5em;
+    font-size: 1.5em;
+}
+
+#res_area_back_button, .res_area_section.active table button {
+    background-color: #FDDD1D;
+    border: #FDDD1D solid 2px;
+    color: #323232;
+}
+
+#res_area_back_button:hover, .res_area_section.active table button:hover {
+    background-color: #32323200;
+    color: #FDDD1D;
+}
+
+.res_area_section.active table {
+    width: 80%;
+    font-size: 1.5em;
+    background-color: #323232;
+    
+    border-top: white dashed 10px;
+    border-bottom: white dashed 10px;
+    border-collapse: collapse;
+    box-shadow: 5px 5px 5px #32323295;
+}
+
+table th {
+    border-bottom: #494646 solid 2px;
+}
+
+table td, table th {
+    padding: 0.3em;
+}
+
+table button {
+    width: 25%;
+}
+
+table td:last-of-type {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+table tr:nth-of-type(even) {
+    background-color: #494646;
+}
+
 /*---------------------------- FOOTER ----------------------------*/
 
 .footer {
+    width: 100%;
     border-top: 3px solid #FDDD1D;
     display: flex;
     flex-direction: row;

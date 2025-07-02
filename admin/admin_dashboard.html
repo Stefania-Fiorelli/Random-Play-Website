@@ -21,21 +21,21 @@
         <img id="burger" src="/images/burger_open.png" alt="Burger Menu" onclick="openMenu()"> 
     </nav>
 
-
-    <img src="/images/bangboo_counter.png">
-
-    <button type="button" onclick=logout()>Logout</button>
-
-    <section id="reservations_section">
-        <button type="button" onclick=showReservations()>Show Reservations</button>
-    </section>
-
-    <section id="messages_section">
-        <button type="button" onclick=showMessages()>Show Messages</button>
-    </section>
-
+    <button class="logout_button" type="button" onclick=logout()>Logout</button>
+    
     <section id="insert_videotapes_section">
-        <button type="button" onclick=showInsertVideotape()>Insert Videotape</button>
+        <img src="/admin//images/staff.png" alt="Photo of a Bangboo peeking behind a door with STAFF ONLY written on it">
+        <button class="res_area_button" type="button" onclick=showInsertVideotape()>Insert Videotape</button>
+    </section>
+
+    <section class="res_area_section" id="reservations_section">
+        <img src="/admin/images/reservations.png" alt="Image of the shop's window">
+        <button class="res_area_button" type="button" onclick=showReservations()>Show Reservations</button>
+    </section>
+
+    <section class="res_area_section" id="messages_section">
+        <img src="/admin/images/messages.png" alt="Photo inside of the shop, showing a corner">
+        <button class="res_area_button" type="button" onclick=showMessages()>Show Messages</button>
     </section>
 
     <footer class="footer">

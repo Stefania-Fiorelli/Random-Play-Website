@@ -30,8 +30,8 @@ app.use('/reserved_area.html', (req, res, next) => {
 });
 
 app.use(express.static(__dirname + '/public'));
-app.use('/private', authenticateToken, express.static(__dirname + '/private'));
-app.use('/admin', authenticateToken, express.static(__dirname + '/admin'));
+app.use('/private', authenticateToken, authorizeUser, express.static(__dirname + '/private'));
+app.use('/admin', authenticateToken, authorizeAdmin, express.static(__dirname + '/admin'));
 
 
 
@@ -104,10 +104,7 @@ app.get("/api/get_videotape_details", async(req, res) =>{
 });
 
 // Aggiunta di una videocassetta
-app.post("/api/insert_videotape", authenticateToken, async (req, res) =>{
-    const role = req.user.role;
-    if (role === 'user') return res.redirect(403, '/reserved_area.html');
-
+app.post("/api/insert_videotape", authenticateToken, authorizeAdmin, async (req, res) =>{
     const {Title, Genre, Description, Cover} = req.body;
 
     const connection = await pool.promise().getConnection();
@@ -406,7 +403,8 @@ app.post("/api/user_login", async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             secure: true,
-            maxAge: 360000,
+            maxAge: 3600000,
+            //maxAge: 120000,
             sameSite: "strict"
         });
         return res.json({
@@ -450,7 +448,7 @@ app.post("/api/admin_login", async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             secure: true,
-            maxAge: 360000,
+            maxAge: 3600000,
             sameSite: "strict"
         });
         return res.json({
@@ -478,14 +476,24 @@ app.post("/api/logout", authenticateToken, (req, res) => {
     })
 });
 
+function authorizeUser(req, res, next) {
+    if (req.user.role !== 'user') return res.status(403).sendFile(__dirname + '/public/error.html');
+    next();
+}
+
+function authorizeAdmin(req, res, next) {
+    if (req.user.role !== 'admin') return res.status(403).sendFile(__dirname + '/public/error.html');
+    next();
+}
+
 function authenticateToken(req, res, next) {
     const token = req.cookies.token;
     
     // Utente non autenticato
     if (!token) {
         // Richiesta API, non avviene reindirizzamento
-        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
-        
+        if (req.path.startsWith('/api/check_auth'))  return res.status(302).json({loggedIn: false});
+
         // Richiesta pagina, necessario reindirizzamento
         return res.redirect(302, '/reserved_area.html');
     }
@@ -496,14 +504,16 @@ function authenticateToken(req, res, next) {
         next();
     }
     catch (error) {
-        if (req.path.startsWith('/api/'))  return res.status(401).json({loggedIn: false});
+        if (req.path.startsWith('/api/check_auth'))  {
+            return res.status(302).json({loggedIn: false});
+        }
         return res.redirect(302, '/reserved_area.html');
     }
 }
 
 // Invia Pagina Non Trovata in caso di errore 404
 app.use((req, res) => {
-    res.status(404).sendFile(__dirname + '/public/404.html');
+    res.status(404).sendFile(__dirname + '/public/error.html');
 });
 
 app.listen(PORT, () => {

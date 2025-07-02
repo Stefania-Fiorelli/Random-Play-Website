@@ -65,6 +65,9 @@ async function insertVideotape() {
             headers: {'Content-Type': 'application/json'},
             body: jsonData
         });
+        if (response.status === 302) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
 
         alert(result.message);
@@ -78,40 +81,58 @@ async function insertVideotape() {
 async function showReservations() {
     try {
         const response = await fetch("/api/get_reservations");
+        if (response.status === 302) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
 
         if (result.success) {
-            const section = document.getElementById('reservations_section');
+            const reservationsSection = document.getElementById('reservations_section');
+            reservationsSection.classList.add("active");
+
+            const messagesSection = document.getElementById('messages_section');
+            messagesSection.classList.add("inactive");
+
+            const oldBackButton = document.getElementById('res_area_back_button');
+            if (oldBackButton) oldBackButton.remove();
+
+            const backButton = document.createElement('button');
+            backButton.setAttribute('id', 'res_area_back_button');
+            backButton.textContent = 'Back';
+            reservationsSection.appendChild(backButton);
 
             const oldTable = document.getElementsByClassName('reservations_table')[0];
             if (oldTable) oldTable.remove();
 
             const table = document.createElement('table');
             table.className = 'reservations_table';
-            section.appendChild(table);
+            reservationsSection.appendChild(table);
+
+            backButton.addEventListener('click', () => {
+                table.remove();
+                reservationsSection.classList.remove("active");
+                messagesSection.classList.remove("inactive");
+                backButton.remove();
+            });
 
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
 
-            const headers = ['Reservation ID', 'User', 'Videotape', 'Start', 'End', 'Cancel Reservation'];
+            const headers = ['Reservation ID', 'Videotape', 'Start', 'End', 'Cancel Reservation'];
             headers.forEach(header => {
                 const th = document.createElement('th');
                 th.textContent = header;
                 headerRow.appendChild(th);
             });
 
-            
             for (let reservation of result.reservations) {
                 const row = document.createElement('tr');
-                
                 const values = [
                     reservation.id,
-                    reservation.user,
                     reservation.videotape,
                     reservation.start_date.slice(0, 10),
                     reservation.end_date.slice(0, 10)
                 ];
-
                 values.forEach(value => {
                     const td = document.createElement('td');
                     td.textContent = value;
@@ -120,13 +141,14 @@ async function showReservations() {
                 
                 const cancelButton = document.createElement('button');
                 cancelButton.type = 'button';
-                cancelButton.className = 'table_button'
+                cancelButton.className = 'table_button';
                 cancelButton.textContent = 'Cancel';
-                cancelButton.setAttribute('id', reservation.id)
+                cancelButton.setAttribute('id', reservation.id);
                 cancelButton.addEventListener('click', cancelReservation);
-                row.appendChild(cancelButton);
-
-                table.appendChild(row)
+                const td = document.createElement('td');
+                td.appendChild(cancelButton);
+                row.appendChild(td);
+                table.appendChild(row);
             }
         }
         else {
@@ -141,49 +163,64 @@ async function showReservations() {
 async function showMessages() {
     try {
         const response = await fetch("/api/get_messages");
+        if (response.status === 302) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
 
         if (result.success) {
-            const section = document.getElementById('messages_section');
+            const messagesSection = document.getElementById('messages_section');
+            messagesSection.classList.add('active');
+
+            const reservationsSection = document.getElementById('reservations_section');
+            reservationsSection.classList.add('inactive');
+
+            const oldBackButton = document.getElementById('res_area_back_button');
+            if (oldBackButton) oldBackButton.remove();
+
+            const backButton = document.createElement('button');
+            backButton.setAttribute('id', 'res_area_back_button');
+            backButton.textContent = 'Back';
+            messagesSection.appendChild(backButton);
 
             const oldTable = document.getElementsByClassName('messages_table')[0];
             if (oldTable) oldTable.remove();
 
             const table = document.createElement('table');
             table.className = 'messages_table';
-            section.appendChild(table);
+            messagesSection.appendChild(table);
+
+            backButton.addEventListener('click', () => {
+                table.remove();
+                messagesSection.classList.remove("active");
+                reservationsSection.classList.remove("inactive");
+                backButton.remove();
+            });
 
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
 
-            const headers = ['Message ID', 'Sender','Email', 'First Name', 'Last Name', 'Date', 'Message'];
+            const headers = ['Message ID', 'Sender', 'Date', 'Message'];
             headers.forEach(header => {
                 const th = document.createElement('th');
                 th.textContent = header;
                 headerRow.appendChild(th);
             });
 
-            
             for (let message of result.messages) {
                 const row = document.createElement('tr');
-                
                 const values = [
                     message.id,
-                    message.sender,
-                    message.email,
-                    message.first_name,
-                    message.last_name,
+                    message.sender === 'System' ? 'System' : 'You',
                     message.date.slice(0, 10),
                     message.message
                 ];
-
                 values.forEach(value => {
                     const td = document.createElement('td');
                     td.textContent = value;
                     row.appendChild(td);
                 });
-
-                table.appendChild(row)
+                table.appendChild(row);
             }
         }
         else {
@@ -206,6 +243,9 @@ async function cancelReservation(event) {
             headers: {'Content-Type': 'application/json'},
             body: jsonData
         });
+        if (response.status === 302) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
         alert(result.message);
 
@@ -233,7 +273,6 @@ async function logout() {
             console.error("Errore nella richiesta di logout:", error);
         }
 }
-
 
 function changeLogo() {
     const img = document.getElementsByClassName("topnav_logo")[0];

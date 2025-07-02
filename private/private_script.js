@@ -9,10 +9,25 @@ window.onresize = function() {
 async function showReservations() {
     try {
         const response = await fetch("/api/get_reservations");
+        if (response.status === 302) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
 
         if (result.success) {
             const reservationsSection = document.getElementById('reservations_section');
+            reservationsSection.classList.add("active");
+
+            const messagesSection = document.getElementById('messages_section');
+            messagesSection.classList.add("inactive");
+
+            const oldBackButton = document.getElementById('res_area_back_button');
+            if (oldBackButton) oldBackButton.remove();
+
+            const backButton = document.createElement('button');
+            backButton.setAttribute('id', 'res_area_back_button');
+            backButton.textContent = 'Back';
+            reservationsSection.appendChild(backButton);
 
             const oldTable = document.getElementsByClassName('reservations_table')[0];
             if (oldTable) oldTable.remove();
@@ -20,6 +35,13 @@ async function showReservations() {
             const table = document.createElement('table');
             table.className = 'reservations_table';
             reservationsSection.appendChild(table);
+
+            backButton.addEventListener('click', () => {
+                table.remove();
+                reservationsSection.classList.remove("active");
+                messagesSection.classList.remove("inactive");
+                backButton.remove();
+            });
 
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
@@ -44,13 +66,16 @@ async function showReservations() {
                     td.textContent = value;
                     row.appendChild(td);
                 });
+                
                 const cancelButton = document.createElement('button');
                 cancelButton.type = 'button';
                 cancelButton.className = 'table_button';
                 cancelButton.textContent = 'Cancel';
                 cancelButton.setAttribute('id', reservation.id);
                 cancelButton.addEventListener('click', cancelReservation);
-                row.appendChild(cancelButton);
+                const td = document.createElement('td');
+                td.appendChild(cancelButton);
+                row.appendChild(td);
                 table.appendChild(row);
             }
         }
@@ -66,10 +91,25 @@ async function showReservations() {
 async function showMessages() {
     try {
         const response = await fetch("/api/get_messages");
+        if (response.status === 302) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
 
         if (result.success) {
             const messagesSection = document.getElementById('messages_section');
+            messagesSection.classList.add('active');
+
+            const reservationsSection = document.getElementById('reservations_section');
+            reservationsSection.classList.add('inactive');
+
+            const oldBackButton = document.getElementById('res_area_back_button');
+            if (oldBackButton) oldBackButton.remove();
+
+            const backButton = document.createElement('button');
+            backButton.setAttribute('id', 'res_area_back_button');
+            backButton.textContent = 'Back';
+            messagesSection.appendChild(backButton);
 
             const oldTable = document.getElementsByClassName('messages_table')[0];
             if (oldTable) oldTable.remove();
@@ -77,6 +117,13 @@ async function showMessages() {
             const table = document.createElement('table');
             table.className = 'messages_table';
             messagesSection.appendChild(table);
+
+            backButton.addEventListener('click', () => {
+                table.remove();
+                messagesSection.classList.remove("active");
+                reservationsSection.classList.remove("inactive");
+                backButton.remove();
+            });
 
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
@@ -124,6 +171,9 @@ async function cancelReservation(event) {
             headers: {'Content-Type': 'application/json'},
             body: jsonData
         });
+        if (response.status === 302) {
+            window.href = response.redirect;
+        }
         const result = await response.json();
         alert(result.message);
 
@@ -151,7 +201,6 @@ async function logout() {
             console.error("Errore nella richiesta di logout:", error);
         }
 }
-
 
 function changeLogo() {
     const img = document.getElementsByClassName("topnav_logo")[0];

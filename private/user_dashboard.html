@@ -21,17 +21,16 @@
         <img id="burger" src="/images/burger_open.png" alt="Burger Menu" onclick="openMenu()"> 
     </nav>
 
+    <button class="logout_button" type="button" onclick=logout()>Logout</button>
 
-    <img src="/images/shop_outside.png">
-
-    <button type="button" onclick=logout()>Logout</button>
-
-    <section id="reservations_section">
-        <button type="button" onclick=showReservations()>Show Reservations</button>
+    <section class="res_area_section" id="reservations_section">
+        <img src="/private/images/reservations.png" alt="Image of the shop's window">
+        <button class="res_area_button" type="button" onclick=showReservations()>Show Reservations</button>
     </section>
 
-    <section id="messages_section">
-        <button type="button" onclick=showMessages()>Show Messages</button>
+    <section class="res_area_section" id="messages_section">
+        <img src="/private/images/messages.png" alt="Photo inside of the shop, showing a corner">
+        <button class="res_area_button" type="button" onclick=showMessages()>Show Messages</button>
     </section>
 
     <footer class="footer">
