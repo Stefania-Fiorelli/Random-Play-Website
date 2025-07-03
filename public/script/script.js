@@ -5,6 +5,7 @@ window.onload = function() {
     switch (window.location.pathname) {
         case '/':
             console.log("Home page");
+            handleHome();
             break;
         case '/rent.html':
             console.log("Rent page");
@@ -25,6 +26,41 @@ window.onload = function() {
 
 window.onresize = function() {
     changeLogo();
+}
+
+function handleHome() {
+    let index = 0;
+
+    document.getElementById("next_button").addEventListener("click", () => {
+        index = move(index, 1);
+    });    
+    document.getElementById("prev_button").addEventListener("click", () => {
+        index = move(index, -1);
+    });
+
+    setInterval(() => {
+        index = move(index, 1)
+    }, 9000);
+}
+
+function move(index, direction) {
+    const track = document.getElementById("slideshow_track");
+    const slides = document.getElementsByClassName("slide");
+
+    // Calcolo la larghezza delle immagini
+    const slideWidth = slides[0].offsetWidth;
+
+    // Aggiorno l'indice ciclando tra le slides
+    // direction = indica se passare all'immagine precedente o alla succesiva
+    // slides.length = assicura il loop
+    index = (index + direction + slides.length) % (slides.length);
+
+    // Calcolo lo spostamento orizzontale necessario
+    const offset = -(index * slideWidth);
+
+    track.style.transform = `translateX(${offset}px)`;
+    
+    return index;
 }
 
 async function handleRent(){

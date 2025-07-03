@@ -139,6 +139,83 @@ table tr:nth-of-type(even) {
     border-color: #FDDD1D;
 }
 
+/*---------------------------- PAGINA HOME ----------------------------*/
+
+#slideshow_section {
+    position: relative;
+    width: 100%;
+    height: 50em;
+    overflow: hidden;
+}
+
+#logo_container {
+    position: absolute;
+    top: 8em;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+#logo_container img {
+    position: relative;
+    top: 20%;
+    width: 50%;
+    z-index: 2;
+    
+    filter: drop-shadow(10px 10px 10px #1f1f1fb9);
+}
+
+#logo_container h2 {
+    position: relative;
+    top: 20%;
+    width: 50%;
+    margin: auto;
+    z-index: 2;
+
+    color: white;
+    font-family: Avenir Next Condensed, sans-serif;
+    text-transform: lowercase;
+    font-size: 2em;
+    text-shadow: 3px 3px 3px #1f1f1fb9;
+}
+
+#logo_container bold {
+    color: #FDDD1D;
+}
+
+#slideshow_track {
+    display: flex;
+    transition: 0.9s ease-in-out;
+}
+
+.slideshow_button {
+    z-index: 2;
+    position: absolute;
+    top: 50%;
+    border: none;
+    background-color: #32323200;
+    color: white;
+    text-decoration: none;
+    font-size: 2em;
+    padding: 0.5em;
+}
+
+.slideshow_button:hover {
+    background-color: #1d1d1db4;
+}
+
+#prev_button {
+    left: 0;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+#next_button {
+    right: 0;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
 
 /*------------------------ PAGINA RENT ------------------------*/
 
@@ -316,7 +393,7 @@ table tr:nth-of-type(even) {
 /*------------------------ PAGINA CONTACTS ------------------------*/
 
 #contacts_section {
-    padding-top: 4em; /*con la dimensione standard del font lo spazio necessario sarebbe 8em, ma essendo il font di questo elemento 2em allora va dimezzato*/
+    padding-top: 4em; 
     display: grid;
     grid-template-columns: 1fr 1.618fr;
     font-size: 2em;
@@ -337,6 +414,7 @@ table tr:nth-of-type(even) {
 
 #shop_img {
     width: 100%;
+    object-fit: cover;
 }
 
 #contacts_form_section {
@@ -813,6 +891,21 @@ form {
         max-height: 200%;
     }
 
+    /*---------------------------- PAGINA HOME ----------------------------*/
+
+    #slideshow_section {
+        padding-top: 7em;
+    }
+
+    .slideshow_button {
+        font-size: 1.5em;
+        top: 60%;
+    }
+
+    .slide {
+        width: 100vw;
+    }
+
     /*------------------------ PAGINA RENT ------------------------*/
 
     .movie_overlay {
@@ -871,6 +964,34 @@ form {
         margin: 3%;
     }
 
+    /*------------------------ PAGINA CONTACTS ------------------------*/
+
+    #contacts_section {
+        padding-top: 4.5em; 
+        display: flex;
+        flex-direction: column-reverse;
+        font-size: 1.5em;
+    }
+
+    .contacts_column {
+        margin: 1em;
+    }
+
+    #contacts_form_section {
+        padding: 2em;
+    }
+
+    #contacts_form_section h2 {
+        font-size: 2.5em;
+    }
+
+    #contacts_form_section p {
+        font-size: 1.5em;
+    }
+
+    #info_form {
+        width: auto;
+    }
 
     /*---------------------------- PAGINA RESERVED AREA ----------------------------*/
 
