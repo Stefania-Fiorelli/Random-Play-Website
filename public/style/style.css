@@ -1,15 +1,11 @@
 /*
 TO DO:
-- cambia nome classi interne a topnav
-- pulisci eventuali z-index
 - chiudi menu se è aperto e la finestra torna in versione desktop
-- usa display flex per fare sezione aurea contacts
 - mobile version di tutto il corpo
 - interazioni con immagini
 - testa prenotazioni/messaggi di utenti diversi
 - la cassetta di cui stanno venendo visualizzati i dettagli è sempre postata in  testa alle altre. DECIDI COSA FARE 
 - TESTA SCADENZA TOKEN
-- dashboard responsive
 */
 
 body{
@@ -17,6 +13,7 @@ body{
     color: white;
     font-family: Avenir Next Condensed, sans-serif;
     margin: 0;
+    overflow-x: hidden
 }
 
 a {
@@ -216,6 +213,61 @@ table tr:nth-of-type(even) {
     border-bottom-left-radius: 15px;
 }
 
+#managers_section {
+    display: grid;
+    background-color: #323232;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+#belle_description {
+    grid-column: 2 / span 2;
+    margin: 2em 2em 2em 0;
+}
+
+#wise_description {
+    grid-column: 1 / span 2;
+    margin: 2em 0 2em 2em;
+}
+
+#belle_img {
+    grid-column: 1;
+}
+
+#wise_img {
+    grid-column: 3;
+}
+
+#belle_img, #wise_img {
+    width: 80%;
+    border-radius: 15px;
+    margin: 2em auto;
+    transition: transform 0.3s ease-in-out;
+}
+
+#belle_img:hover, #wise_img:hover {
+    transform: scale(1.03);
+}
+
+.manager_description {
+    background-color: rgba(255, 255, 255, 0.925);
+    
+    border-radius: 15px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.manager_description h2 {
+    text-align: left;
+    margin-left: 1.5em;
+}
+
+.manager_description p {
+    color: #323232;
+    font-size: 1.5em;
+    margin: 0 3em 0 3em;
+}
 
 /*------------------------ PAGINA RENT ------------------------*/
 
@@ -262,7 +314,7 @@ table tr:nth-of-type(even) {
     position: absolute;
     top: 100%;
     background-color: #0000009c;
-    border-radius: 10px;
+    border-radius: 20px;
     width: 100%;
     height: 100%;
 
@@ -276,6 +328,11 @@ table tr:nth-of-type(even) {
 
 .movie_container:hover .movie_overlay {
     top: 0;
+    transform: scale(1.03);
+}
+
+.movie_container:hover {
+    transform: scale(1.1);
 }
 
 .movie_button, .movie_container.active button {
@@ -895,6 +952,7 @@ form {
 
     #slideshow_section {
         padding-top: 7em;
+        height: auto;
     }
 
     .slideshow_button {
@@ -904,6 +962,52 @@ form {
 
     .slide {
         width: 100vw;
+    }
+
+    #logo_container {
+        height: auto;
+        top: 50%;
+    }
+
+    #logo_container h2 {
+        font-size: 1em;
+    }
+
+    #managers_section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #belle_description, #wise_description {
+        width: 90%;
+        margin: 2em;
+    }
+
+    .manager_description h2 {
+        margin: 0.5em 0 0 0.5em;
+    }
+
+    .manager_description p{
+        margin: 1em;
+    }
+
+    #belle_img {
+        width: 90%;
+        order: 1;
+    }
+
+    #belle_description {
+        order: 2;
+    }
+
+    #wise_img {
+        width: 90%;
+        order: 3;
+    }
+
+    #wise_description {
+        order: 4;
     }
 
     /*------------------------ PAGINA RENT ------------------------*/
