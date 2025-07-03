@@ -16,11 +16,14 @@ async function showInsertVideotape() {
     const reservationsSection = document.getElementById('reservations_section');
     reservationsSection.classList.add("inactive");
 
-    const oldForm = document.getElementById('insert_videotapes_form');
-    if (oldForm) oldForm.remove();
+    const header = document.createElement('h2');
+    header.textContent = 'Insert a Videotape';
+    header.className = 'res_area_header';
+    insertVideotapesSection.appendChild(header);
 
-    const oldBackButton = document.getElementById('res_area_back_button');
-    if (oldBackButton) oldBackButton.remove();
+    const paragraph = document.createElement('p');
+    paragraph.textContent = 'Insert a videotape in the database: the data will be displayed in the Rent page. To ensure optimal results please make sure the cover image is placed in the \'/public/images/videotapes/\' directory and to write in the Cover input the image name complete with the file extension (e.g. Starlight_Knight.png).';
+    insertVideotapesSection.appendChild(paragraph);
 
     const backButton = document.createElement('button');
     backButton.setAttribute('id', 'res_area_back_button');
@@ -32,6 +35,8 @@ async function showInsertVideotape() {
     insertVideotapesSection.appendChild(form);
 
     backButton.addEventListener('click', () => {
+        header.remove();
+        paragraph.remove();
         form.remove();
         insertVideotapesSection.classList.remove("active");
         messagesSection.classList.remove("inactive");
@@ -111,6 +116,9 @@ async function showReservations() {
         const result = await response.json();
 
         if (result.success) {
+            const oldBackButton = document.getElementById('res_area_back_button');
+            if (oldBackButton) oldBackButton.click();
+
             const reservationsSection = document.getElementById('reservations_section');
             reservationsSection.classList.add("active");
 
@@ -120,22 +128,31 @@ async function showReservations() {
             const insertVideotapesSection = document.getElementById('insert_videotapes_section');
             insertVideotapesSection.classList.add("inactive");
 
-            const oldBackButton = document.getElementById('res_area_back_button');
-            if (oldBackButton) oldBackButton.remove();
-
             const backButton = document.createElement('button');
             backButton.setAttribute('id', 'res_area_back_button');
             backButton.textContent = 'Back';
             reservationsSection.appendChild(backButton);
 
-            const oldTable = document.getElementsByClassName('reservations_table')[0];
-            if (oldTable) oldTable.remove();
+            const header = document.createElement('h2');
+            header.textContent = 'Reservations';
+            header.className = 'res_area_header';
+            reservationsSection.appendChild(header);
+
+            const paragraph = document.createElement('p');
+            paragraph.textContent = 'All the users\' reservations. When a reservation is cancelled, the affected user will be notified with a message from the system.'
+            reservationsSection.appendChild(paragraph);
+
+            const tableWrapper = document.createElement('div');
+            tableWrapper.className = 'table_wrapper';
+            reservationsSection.appendChild(tableWrapper);
 
             const table = document.createElement('table');
             table.className = 'reservations_table';
-            reservationsSection.appendChild(table);
+            tableWrapper.appendChild(table);
 
             backButton.addEventListener('click', () => {
+                header.remove();
+                paragraph.remove();
                 table.remove();
                 reservationsSection.classList.remove("active");
                 messagesSection.classList.remove("inactive");
@@ -209,22 +226,31 @@ async function showMessages() {
             const insertVideotapesSection = document.getElementById('insert_videotapes_section');
             insertVideotapesSection.classList.add("inactive");
 
-            const oldBackButton = document.getElementById('res_area_back_button');
-            if (oldBackButton) oldBackButton.remove();
-
             const backButton = document.createElement('button');
             backButton.setAttribute('id', 'res_area_back_button');
             backButton.textContent = 'Back';
             messagesSection.appendChild(backButton);
 
-            const oldTable = document.getElementsByClassName('messages_table')[0];
-            if (oldTable) oldTable.remove();
+            const header = document.createElement('h2');
+            header.textContent = 'Messages';
+            header.className = 'res_area_header';
+            messagesSection.appendChild(header);
+
+            const paragraph = document.createElement('p');
+            paragraph.textContent = 'Here are all the messages sent by the users and notifications from the system';
+            messagesSection.appendChild(paragraph);
+
+            const tableWrapper = document.createElement('div');
+            tableWrapper.className = 'table_wrapper';
+            messagesSection.appendChild(tableWrapper);
 
             const table = document.createElement('table');
             table.className = 'messages_table';
-            messagesSection.appendChild(table);
+            tableWrapper.appendChild(table);
 
             backButton.addEventListener('click', () => {
+                header.remove();
+                paragraph.remove();
                 table.remove();
                 messagesSection.classList.remove("active");
                 reservationsSection.classList.remove("inactive");
@@ -327,11 +353,11 @@ function changeLogo() {
 function openMenu() {
     document.getElementsByClassName("menu")[0].classList.toggle("responsive");
     const burgerIcon = document.getElementById("burger");
-    if(burgerIcon.getAttribute("src") == "../images/burger_open.png") {
+    if(burgerIcon.getAttribute("src") == "/images/burger_open.png") {
         burgerIcon.style.transform = "rotate(180deg)";
-        burgerIcon.setAttribute("src", "../images/burger_close.png"); 
+        burgerIcon.setAttribute("src", "/images/burger_close.png"); 
     } else {
         burgerIcon.style.transform = "rotate(0deg)";
-        burgerIcon.setAttribute("src", "../images/burger_open.png");
+        burgerIcon.setAttribute("src", "/images/burger_open.png");
     }
 }

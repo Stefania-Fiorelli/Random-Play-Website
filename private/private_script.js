@@ -15,28 +15,40 @@ async function showReservations() {
         const result = await response.json();
 
         if (result.success) {
+            const oldBackButton = document.getElementById('res_area_back_button');
+            if (oldBackButton) oldBackButton.click();
+
             const reservationsSection = document.getElementById('reservations_section');
             reservationsSection.classList.add("active");
 
             const messagesSection = document.getElementById('messages_section');
             messagesSection.classList.add("inactive");
 
-            const oldBackButton = document.getElementById('res_area_back_button');
-            if (oldBackButton) oldBackButton.remove();
-
             const backButton = document.createElement('button');
             backButton.setAttribute('id', 'res_area_back_button');
             backButton.textContent = 'Back';
             reservationsSection.appendChild(backButton);
 
-            const oldTable = document.getElementsByClassName('reservations_table')[0];
-            if (oldTable) oldTable.remove();
+            const header = document.createElement('h2');
+            header.textContent = 'Reservations';
+            header.className = 'res_area_header';
+            reservationsSection.appendChild(header);
+
+            const paragraph = document.createElement('p');
+            paragraph.textContent = 'Here you can find all the reservations you made and, if you want, cancel them. Please note that if a reservation is cancelled you will receive a message from the system to notify you.';
+            reservationsSection.appendChild(paragraph);
+
+            const tableWrapper = document.createElement('div');
+            tableWrapper.className = 'table_wrapper';
+            reservationsSection.appendChild(tableWrapper);
 
             const table = document.createElement('table');
             table.className = 'reservations_table';
-            reservationsSection.appendChild(table);
+            tableWrapper.appendChild(table);
 
             backButton.addEventListener('click', () => {
+                header.remove();
+                paragraph.remove();
                 table.remove();
                 reservationsSection.classList.remove("active");
                 messagesSection.classList.remove("inactive");
@@ -103,22 +115,31 @@ async function showMessages() {
             const reservationsSection = document.getElementById('reservations_section');
             reservationsSection.classList.add('inactive');
 
-            const oldBackButton = document.getElementById('res_area_back_button');
-            if (oldBackButton) oldBackButton.remove();
-
             const backButton = document.createElement('button');
             backButton.setAttribute('id', 'res_area_back_button');
             backButton.textContent = 'Back';
             messagesSection.appendChild(backButton);
 
-            const oldTable = document.getElementsByClassName('messages_table')[0];
-            if (oldTable) oldTable.remove();
+            const header = document.createElement('h2');
+            header.textContent = 'Reservations';
+            header.className = 'res_area_header';
+            messagesSection.appendChild(header);
+
+            const paragraph = document.createElement('p');
+            paragraph.textContent = 'Here you can find all the messages you sent and the notifications you received.';
+            messagesSection.appendChild(paragraph);
+
+            const tableWrapper = document.createElement('div');
+            tableWrapper.className = 'table_wrapper';
+            messagesSection.appendChild(tableWrapper);
 
             const table = document.createElement('table');
             table.className = 'messages_table';
-            messagesSection.appendChild(table);
+            tableWrapper.appendChild(table);
 
             backButton.addEventListener('click', () => {
+                header.remove();
+                paragraph.remove()
                 table.remove();
                 messagesSection.classList.remove("active");
                 reservationsSection.classList.remove("inactive");
@@ -215,11 +236,11 @@ function changeLogo() {
 function openMenu() {
     document.getElementsByClassName("menu")[0].classList.toggle("responsive");
     const burgerIcon = document.getElementById("burger");
-    if(burgerIcon.getAttribute("src") == "../images/burger_open.png") {
+    if(burgerIcon.getAttribute("src") == "/images/burger_open.png") {
         burgerIcon.style.transform = "rotate(180deg)";
         burgerIcon.setAttribute("src", "../images/burger_close.png"); 
     } else {
         burgerIcon.style.transform = "rotate(0deg)";
-        burgerIcon.setAttribute("src", "../images/burger_open.png");
+        burgerIcon.setAttribute("src", "/images/burger_open.png");
     }
 }
