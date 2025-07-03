@@ -39,6 +39,7 @@ h2 {
     font-size: 3em;
     width: 100%;
     text-align: center;
+    text-shadow: 3px 2px 3px #32323295;
 }
 
 button {
@@ -212,7 +213,6 @@ table tr:nth-of-type(even) {
     color: #323232;
 }
 
-
 .movie_button {
     font-size: 1.3em;
 }
@@ -243,7 +243,8 @@ table tr:nth-of-type(even) {
 }
 
 .movie_container.active .movie_image {
-    height: 95%;
+    width: 25%;
+    padding: 1%;
     transition: transform ease-in 0.4s;
 }
 
@@ -264,6 +265,7 @@ table tr:nth-of-type(even) {
 
 .movie_container.active #details_container {
     width: 50%;
+    padding: 1%;
     display: flex;
     flex-direction: column;
 
@@ -640,7 +642,6 @@ form {
 .res_area_header {
     color: white;
     padding-top: 0.5em;
-    text-shadow: 5px 5px 5px #32323295;
 }
 
 .res_area_section.active p {
@@ -761,6 +762,11 @@ form {
 
 @media screen and (max-width:920px) {
 
+    
+    .input_box.box_name {
+        width: 100%;
+    }
+
     /*---------------------------- MENU ----------------------------*/
 
     .topnav_logo {
@@ -807,9 +813,64 @@ form {
         max-height: 200%;
     }
 
-    .input_box.box_name {
+    /*------------------------ PAGINA RENT ------------------------*/
+
+    .movie_overlay {
+        position: static;
+        background-color: #ff000000;
+        height: auto;
+        width: auto;
+    }
+
+    .movie_overlay button {
+        background-color: white;
+        color: #323232;
+    }
+
+    .movie_overlay button:hover {
+        background-color: #32323200;
+        color: white;
+    }
+
+    .movie_container {
+        margin: 2em;
+    }
+
+    .movie_container.active {
+        flex-direction: column;
+    }
+
+    .movie_container.active #hide_details {
+        align-self: center;
+    }
+
+    .movie_container.active .movie_image {
+        width: 70%;
+    }
+
+    .movie_container.active #details_container {
+        width: 70%;
+    }
+
+    .movie_container.active #reservation_form {
+        padding: 0;
+    }
+
+    .movie_container.active #reservation_form label {
+        width: 70%;
+        padding: 4%;
+        font-size: 0.8em;
+    }
+
+    .movie_container.active #reservation_form input {
         width: 100%;
     }
+
+    .movie_container.active button {
+        font-size: 0.8em;
+        margin: 3%;
+    }
+
 
     /*---------------------------- PAGINA RESERVED AREA ----------------------------*/
 
