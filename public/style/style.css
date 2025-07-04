@@ -107,7 +107,7 @@ table tr:nth-of-type(even) {
     justify-content: space-between;
 }
 
-.topnav_logo {
+#topnav_logo {
     height: 4em;
     padding: 1em;
 }
@@ -181,8 +181,9 @@ table tr:nth-of-type(even) {
     text-shadow: 3px 3px 3px #1f1f1fb9;
 }
 
-#logo_container bold {
+#logo_container strong {
     color: #FDDD1D;
+    text-transform: none;
 }
 
 #slideshow_track {
@@ -937,7 +938,7 @@ form {
 
     /*---------------------------- MENU ----------------------------*/
 
-    .topnav_logo {
+    #topnav_logo {
         height: 3em;
     }
 

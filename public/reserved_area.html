@@ -5,13 +5,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/style.css">
-    <link rel="icon" href="/images/random_play_logo_small.png" sizes="any"/>
+    <link rel="icon" href="/images/random_play_logo_small.png" sizes="any">
     <script src="/script/script.js"></script>
 </head>
 <body>
 
     <nav id="topnav">
-        <img class="topnav_logo" src="" alt="">
         <ul class="menu">
             <li><a href="/">Home</a></li>
             <li><a href="/rent.html">Rent</a></li>
@@ -28,28 +27,28 @@
             <h2>Register</h2>
             <form id="register_form" method="POST">
                 <div class="input_box box_name">
-                    <input type="text" name="first_name" required>
-                    <label for="first_name">First Name</label>
+                    <input type="text" id="reg_first_name" name="first_name" required>
+                    <label for="reg_first_name">First Name</label>
                 </div>
                 
                 <div class="input_box box_name">
-                    <input type="text" name="last_name">
-                    <label for="last_name">Last Name</label>
+                    <input type="text" id="reg_last_name" name="last_name">
+                    <label for="reg_last_name">Last Name</label>
                 </div>
             
                 <div class="input_box">
-                    <input type="email" name="email" required>
-                    <label for="email">E-mail</label>
+                    <input type="email" id="reg_email" name="email" required>
+                    <label for="reg_email">E-mail</label>
                 </div>
 
                 <div class="input_box">
-                    <input type="password" id="password" name="password" required>
-                    <label for="password">Password</label>
+                    <input type="password" class="password" id="reg_password" name="password" required>
+                    <label for="reg_password">Password</label>
                 </div>
 
                 <div class="input_box">
-                    <input type="password" id="password" name="confirm_password" required>
-                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" class="password" id="reg_conf_password" name="confirm_password" required>
+                    <label for="reg_conf_password">Confirm Password</label>
                 </div>
                 
                 <p class="form_res" id="register_form_res"></p>
@@ -61,7 +60,7 @@
                 <button id="open_user_login" onclick="showLogin('user_login_overlay', 'user_login_form')">Log In</button>
             </div>
 
-            <a onclick="showLogin('admin_login_overlay', 'admin_login_form')"">Admin Log In</a>
+            <a onclick="showLogin('admin_login_overlay', 'admin_login_form')">Admin Log In</a>
         </div>    
     </section>
 
@@ -70,13 +69,13 @@
             <h2>Log In</h2>
             <form id="user_login_form" method="POST">
                 <div class="input_box">
-                    <input type="email" name="email" required>
-                    <label for="email">E-mail</label>
+                    <input type="email" id="user_login_email" name="email" required>
+                    <label for="user_login_email">E-mail</label>
                 </div>
 
                 <div class="input_box">
-                    <input type="password" id="password" name="password" required>
-                    <label for="password">Password</label>
+                    <input type="password" id="user_login_password" class="password" name="password" required>
+                    <label for="user_login_password">Password</label>
                 </div>
                 
                 <p class="form_res" id="user_login_form_res"></p>
@@ -92,13 +91,13 @@
             <h2>Admin Log In</h2>
             <form id="admin_login_form" method="POST">
                 <div class="input_box">
-                    <input type="text" name="admin" required>
-                    <label for="admin">Admin</label>
+                    <input type="text" id="admin_login" name="admin" required>
+                    <label for="admin_login">Admin</label>
                 </div>
 
                 <div class="input_box">
-                    <input type="password" id="password" name="password" required>
-                    <label for="password">Password</label>
+                    <input type="password" id="admin_password" class="password" name="password" required>
+                    <label for="admin_password">Password</label>
                 </div>
                 
                 <p class="form_res" id="admin_login_form_res"></p>
@@ -131,12 +130,12 @@
         <div class="footer_column" id="footer_menu">
             <a href="#">Home</a>
             <a href="#">Rent</a>
-            <a href="">Contacts</a></li>
+            <a href="">Contacts</a>
             <a href="#">Reserved Area</a>
         </div>
 
         <div class="footer_column" id="socials">
-            <a href="https://www.instagram.com/zzz.official.en/"><img class="footer_icons" src="/images/instagram.png" alt="Instagram"></aa>
+            <a href="https://www.instagram.com/zzz.official.en/"><img class="footer_icons" src="/images/instagram.png" alt="Instagram"></a>
             <a href="https://x.com/ZZZ_EN"><img class="footer_icons" src="/images/twitter.png"  alt= "X"></a>
         </div>
     </footer>

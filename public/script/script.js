@@ -456,13 +456,20 @@ function showLogin(overlayId, formId) {
 }
 
 function changeLogo() {
-    const img = document.getElementsByClassName("topnav_logo")[0];
-    img.setAttribute("alt", "Random Play");
+    const oldLogo = document.getElementById("topnav_logo");
+    if (oldLogo) oldLogo.remove();
+
+    const logo = document.createElement('img');
+    logo.setAttribute('id','topnav_logo');
+
+    logo.setAttribute("alt", "Random Play");
     if(window.innerWidth <= 900) {
-        img.setAttribute("src", "/images/random_play_logo_small.png");
+        logo.setAttribute("src", "/images/random_play_logo_small.png");
     } else {
-        img.setAttribute("src", "/images/random_play_logo.png");
+        logo.setAttribute("src", "/images/random_play_logo.png");
     }
+    const topnav = document.getElementById("topnav");
+    topnav.prepend(logo);
 }
 
 function openMenu() {
