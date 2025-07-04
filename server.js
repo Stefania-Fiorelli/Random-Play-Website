@@ -43,7 +43,8 @@ const pool = mysql.createPool({
     database: 'random_play',
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    dateStrings: true
 })
 
 // Controlla se l'utente ha effettuato il login
@@ -237,7 +238,7 @@ app.delete("/api/cancel_reservation", authenticateToken, async (req, res) => {
         
         // Invio messaggio di avvenuta cancellazione
         if (success) {
-            const message = `Reservation ${reservation[0].id}: for ${reservation[0].videotape}, from ${reservation[0].start_date.toJSON().slice(0, 10)} to ${reservation[0].end_date.toJSON().slice(0, 10)} has been cancelled`;
+            const message = `Reservation ${reservation[0].id}: for ${reservation[0].videotape}, from ${reservation[0].start_date.slice(0, 10)} to ${reservation[0].end_date.slice(0, 10)} has been cancelled`;
             const date = new Date().toJSON().slice(0, 10);
             const query = `INSERT INTO Messages (first_name, last_name, email, sender, date, message) VALUES ( ?, ?, (SELECT email FROM Users WHERE id = ?), ?, ?, ?)`
         

@@ -1,17 +1,62 @@
-# Random-Play-Website
+# Random Play
 
-## Creare package.json
-npm init -y
-npm install express
-npm install mysql2
+## Avvio
+```bash
+npm start
+```
 
+## Installazione
 
-### Installare il DB
-sudo apt-get install mysql-server
+### 1. Installare Node.js e NPM
+``` bash
+sudo apt update
+sudo apt install nodejs npm
+```
 
-### Avviare il DB
+#### Verificare l'installazione
+```bash
+node -v
+npm -v
+```
+
+### 2. Installare le dipendenze
+```bash 
+npm install package.json
+```
+
+### 3. Configurare l'ambiente
+Creare un file `.env` nella directory del progetto contente i seguenti parametri e modificandoli se necessario:
+```env
+DB_PASSWORD='randomplay1!'
+JWT_SECRET='gbeuDSAdwsfQGWQIASGYasdgh'
+```
+
+### 4. Avviare MySQL
+``` bash 
 sudo systemctl start mysql
+```
 
-### Accedere alla shell MySQL
+### 5. Creare il Database Random Play
+Accedere come root a MySQL:
+```bash
 sudo mysql -u root -p
-sudo mysql -u user1 -p 
+```
+Creare il Database:
+```sql 
+CREATE DATABASE random_play;
+```
+
+### 6. Creare un utente per il Database e fornire i permessi
+```sql 
+CREATE USER 'admin'@'localhost' IDENTIFIED BY 'randomplay1!';
+GRANT ALL PRIVILEGES ON random_play.* TO 'admin'@'localhost';
+FLUSH PRIVILEGES;
+SHOW GRANTS FOR 'admin'@'localhost';
+EXIT;
+```
+
+### 6. Popolare il Database
+```bash
+mysql -u admin -p random_play < database.sql
+```
+

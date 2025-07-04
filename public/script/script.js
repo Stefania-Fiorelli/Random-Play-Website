@@ -196,7 +196,6 @@ async function showVideotape(videotape) {
     
 }
 
-
 async function rentVideotape(videotape) {
     try {
         const response = await fetch("/api/check_auth");
@@ -311,7 +310,7 @@ async function sendReservation(event) {
         const formRes = document.createElement('p');
         formRes.textContent = result.message;
         formRes.setAttribute('id', 'reservation_response');
-        form.closest('.movie_container').appendChild(formRes);
+        form.closest('#details_container').appendChild(formRes);
         if (result.success) form.remove();
     } 
     catch (error) {

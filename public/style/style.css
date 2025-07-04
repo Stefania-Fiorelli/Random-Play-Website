@@ -1,8 +1,5 @@
 /*
 TO DO:
-- chiudi menu se è aperto e la finestra torna in versione desktop
-- mobile version di tutto il corpo
-- interazioni con immagini
 - testa prenotazioni/messaggi di utenti diversi
 - la cassetta di cui stanno venendo visualizzati i dettagli è sempre postata in  testa alle altre. DECIDI COSA FARE 
 - TESTA SCADENZA TOKEN
@@ -454,6 +451,10 @@ table tr:nth-of-type(even) {
 
 .movie_container.active p, .movie_container.active form, #rent_button, #hide_details {
     font-size: 1.5em;
+}
+
+.movie_container.active strong {
+    color: white;
 }
 
 .movie_container.active form {
