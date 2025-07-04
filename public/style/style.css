@@ -51,6 +51,11 @@ button {
     transition: all 0.2s ease-in;
 }
 
+strong {
+    text-transform: uppercase;
+    color: #242323;
+}
+
 table {
 
     font-size: 1.5em;
@@ -141,7 +146,7 @@ table tr:nth-of-type(even) {
 #slideshow_section {
     position: relative;
     width: 100%;
-    height: 50em;
+    height: 60em;
     overflow: hidden;
 }
 
@@ -155,7 +160,7 @@ table tr:nth-of-type(even) {
 
 #logo_container img {
     position: relative;
-    top: 20%;
+    top: 25%;
     width: 50%;
     z-index: 2;
     
@@ -164,7 +169,7 @@ table tr:nth-of-type(even) {
 
 #logo_container h2 {
     position: relative;
-    top: 20%;
+    top: 25%;
     width: 50%;
     margin: auto;
     z-index: 2;
@@ -211,6 +216,32 @@ table tr:nth-of-type(even) {
     right: 0;
     border-top-left-radius: 15px;
     border-bottom-left-radius: 15px;
+}
+
+#presentation_section {
+    background-color: #FDDD1D;
+    padding: 3%;
+}
+#presentation_section h2 {
+    padding: 0.5em 0;
+}
+
+#presentation_section span {
+    font-family: Avenir Next Condensed, sans-serif;
+    font-size: 1em;
+    text-transform: none;
+    text-shadow: 2px 1px 3px #32323295;
+}
+
+#presentation_section p {
+    color: #323232;
+    font-size: 1.5em;
+}
+
+#catchphrase {
+    font-size: 2em;
+    display: block;
+    padding: 0.5em 0;
 }
 
 #managers_section {
@@ -268,6 +299,8 @@ table tr:nth-of-type(even) {
     font-size: 1.5em;
     margin: 0 3em 0 3em;
 }
+
+
 
 /*------------------------ PAGINA RENT ------------------------*/
 
@@ -973,6 +1006,26 @@ form {
         font-size: 1em;
     }
 
+    #presentation_section {
+        padding: 1.5em;
+    }
+
+    #presentation_section h2 {
+        font-size: 1.5em;
+    }
+
+    #presentation_section span {
+        display: block;
+    }
+
+    #presentation_section p {
+        font-size: 1em;
+    }
+
+    #catchphrase {
+        font-size: 1.5em;
+    }
+
     #managers_section {
         display: flex;
         flex-direction: column;
@@ -985,11 +1038,12 @@ form {
     }
 
     .manager_description h2 {
-        margin: 0.5em 0 0 0.5em;
+        margin: 0.7em 0 0 0.7em;
     }
 
     .manager_description p{
-        margin: 1em;
+        margin: 2em;
+        font-size: 1em;
     }
 
     #belle_img {
