@@ -385,6 +385,14 @@ table tr:nth-of-type(even) {
     font-size: 1.3em;
 }
 
+.movie_container.active:hover .movie_overlay {
+    transform: scale(1);
+}
+
+.movie_container.active:hover {
+    transform: scale(1);
+}
+
 
 /*      Proprietà della cassetta di cui vengono visualizzati i dettagli     */
 
