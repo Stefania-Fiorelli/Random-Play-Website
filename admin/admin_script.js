@@ -6,7 +6,10 @@ window.onresize = function() {
     changeLogo();
 }
 
+// Mostra la pagina per inserire una videocassetta nel database
 async function showInsertVideotape() {
+
+    // Attiva la sezione per inserire una videocassetta e disattiva le altre
     const insertVideotapesSection = document.getElementById('insert_videotapes_section');
     insertVideotapesSection.classList.add("active");
 
@@ -16,6 +19,7 @@ async function showInsertVideotape() {
     const reservationsSection = document.getElementById('reservations_section');
     reservationsSection.classList.add("inactive");
 
+    // Costruisce la pagina, aggiungendo titolo, descrizione, form e bottone di ritorno 
     const header = document.createElement('h2');
     header.textContent = 'Insert a Videotape';
     header.className = 'res_area_header';
@@ -82,6 +86,7 @@ async function showInsertVideotape() {
     });
 }
 
+// Invia la richiesta per inserire una videocassetta nel database
 async function insertVideotape() {
     const form = document.getElementById('insert_videotapes_form');
     const formData = new FormData(form);
@@ -95,7 +100,7 @@ async function insertVideotape() {
             body: jsonData
         });
         if (response.status === 302) {
-            window.href = response.redirect;
+            window.location.href = response.url;
         }
         const result = await response.json();
 
@@ -107,18 +112,21 @@ async function insertVideotape() {
     }
 }
 
+// Mostra la pagina per visualizzare le prenotazioni degli utenti
 async function showReservations() {
     try {
         const response = await fetch("/api/get_reservations");
         if (response.status === 302) {
-            window.href = response.redirect;
+            window.location.href = response.url;
         }
         const result = await response.json();
 
         if (result.success) {
+            // Rimuove la tabella esistente per crearne una nuova aggiornata, nel caso in cui l'admin si trovi già nella pagina e cancelli una prenotaione
             const oldBackButton = document.getElementById('res_area_back_button');
             if (oldBackButton) oldBackButton.click();
 
+            // Attiva la sezione per visualizzare le prenotazioni e disattiva le altre
             const reservationsSection = document.getElementById('reservations_section');
             reservationsSection.classList.add("active");
 
@@ -128,6 +136,7 @@ async function showReservations() {
             const insertVideotapesSection = document.getElementById('insert_videotapes_section');
             insertVideotapesSection.classList.add("inactive");
 
+            // Costruisce la pagina, aggiungendo titolo, descrizione, tabella e bottone di ritorno
             const backButton = document.createElement('button');
             backButton.setAttribute('id', 'res_area_back_button');
             backButton.textContent = 'Back';
@@ -160,6 +169,7 @@ async function showReservations() {
                 backButton.remove();
             });
 
+            // Costruisce la tabella, aggiungendo le intestazioni e le righe per ogni prenotazione
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
 
@@ -208,15 +218,17 @@ async function showReservations() {
     }
 }
 
+// Mostra la pagina per visualizzare i messaggi degli utenti
 async function showMessages() {
     try {
         const response = await fetch("/api/get_messages");
         if (response.status === 302) {
-            window.href = response.redirect;
+            window.location.href = response.url;
         }
         const result = await response.json();
 
         if (result.success) {
+            // Attiva la sezione per visualizzare i messaggi e disattiva le altre
             const messagesSection = document.getElementById('messages_section');
             messagesSection.classList.add('active');
 
@@ -226,6 +238,7 @@ async function showMessages() {
             const insertVideotapesSection = document.getElementById('insert_videotapes_section');
             insertVideotapesSection.classList.add("inactive");
 
+            // Costruisce la pagina, aggiungendo titolo, descrizione, tabella e bottone di ritorno
             const backButton = document.createElement('button');
             backButton.setAttribute('id', 'res_area_back_button');
             backButton.textContent = 'Back';
@@ -261,6 +274,7 @@ async function showMessages() {
             const headerRow = document.createElement('tr');
             table.appendChild(headerRow);
 
+            // Costruisce la tabella, aggiungendo le intestazioni e le righe per ogni messaggio
             const headers = ['Message ID', 'Sender','Email', 'First Name', 'Last Name', 'Date', 'Message'];
             headers.forEach(header => {
                 const th = document.createElement('th');
@@ -298,6 +312,7 @@ async function showMessages() {
     }
 }
 
+// Al click del bottone di cancellazione, invia la richiesta per cancellare la prenotazione specificata
 async function cancelReservation(event) {
     const button = event.target;
     const reservationId = button.id;
@@ -310,11 +325,12 @@ async function cancelReservation(event) {
             body: jsonData
         });
         if (response.status === 302) {
-            window.href = response.redirect;
+            window.location.href = response.url;
         }
         const result = await response.json();
         alert(result.message);
 
+        // Se la richiesta è stata effettuata con successo, mostra la pagina con le prenotazioni aggiornate
         if(result.success) showReservations();
 
     }
@@ -323,6 +339,7 @@ async function cancelReservation(event) {
     }
 }
 
+// Richiede il logout dell'admin
 async function logout() {
     try {
             const response = await fetch("/api/logout", {
@@ -340,6 +357,7 @@ async function logout() {
         }
 }
 
+// Cambia il logo della pagina in base alla larghezza della finestra
 function changeLogo() {
     const oldLogo = document.getElementById("topnav_logo");
     if (oldLogo) oldLogo.remove();
@@ -357,6 +375,7 @@ function changeLogo() {
     topnav.prepend(logo);
 }
 
+// Apre o chiude il menu a tendina
 function openMenu() {
     document.getElementsByClassName("menu")[0].classList.toggle("responsive");
     const burgerIcon = document.getElementById("burger");

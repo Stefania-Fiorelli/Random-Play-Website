@@ -11,6 +11,7 @@ const JWT_SECRET = process.env.JWT_SECRET;
 app.use(express.json());
 app.use(cookieParser());
 
+// Gli utenti e gli admin autenticati accedono alla loro dashboard, non alla schermata di login
 app.use('/reserved_area.html', (req, res, next) => {
     const token = req.cookies.token;
     
@@ -124,9 +125,35 @@ app.post("/api/insert_videotape", authenticateToken, authorizeAdmin, async (req,
             message: "Sorry! An error has occurred while adding the videotape."
         });
     }
+    finally {
+        connection.release();
+    }
 });
 
-// Raccolta prenotazioni
+app.get("/api/get_user_info", authenticateToken, authorizeUser, async (req, res) => {
+    const user = req.user.userId;
+    const query = 'SELECT id, first_name, last_name, email FROM Users WHERE id = ?';
+    const connection = await pool.promise().getConnection();
+
+    try {
+        const [userInfo] = await connection.execute(query, [user]);
+        return res.json({
+            success: true,
+            userInfo: userInfo
+        });
+    }
+    catch (error) {
+        console.error("Errore nella raccolta delle informazioni dell'utente:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Sorry! An error has occurred while getting the user info"
+        });
+    }
+    finally {
+        connection.release();
+    }
+});
+// Raccolta prenotazioni per utente o admin
 app.get("/api/get_reservations", authenticateToken, async (req, res) => {
     const role = req.user.role;
 
@@ -134,16 +161,19 @@ app.get("/api/get_reservations", authenticateToken, async (req, res) => {
     try {
         let reservations;
 
+        // Raccolta delle prenotazioni per l'utente che le ha richieste
         if (role === 'user') {
             const user = req.user.userId;
             const query = 'SELECT * FROM Reservations WHERE user = ?';
             [reservations] = await connection.execute(query, [user]);
         }
 
+        // Raccolta di tutte le prenotazioni
         if (role === 'admin') {
             const query = 'SELECT * FROM Reservations';
             [reservations] = await connection.execute(query);
 
+            // Raccolta degli utenti per ottenere l'email
             const usersQuery = 'SELECT id, email FROM Users';
             const [users] = await connection.execute(usersQuery);
             reservations.forEach(reservation =>{
@@ -169,9 +199,12 @@ app.get("/api/get_reservations", authenticateToken, async (req, res) => {
             message: 'There was an error while getting the reservations'
         });
     }
+    finally {
+        connection.release();
+    }
 });
 
-// Raccolta messaggi dell'utente
+// Raccolta messaggi dagli utenti e del sistema
 app.get("/api/get_messages", authenticateToken, async (req, res) => {
     const role = req.user.role;
 
@@ -179,13 +212,15 @@ app.get("/api/get_messages", authenticateToken, async (req, res) => {
     try {
         let messages;
 
-        if (role === 'user') {   
+        if (role === 'user') {  
+            // Raccolta dei messaggi riguardanti l'utente
             const user = req.user.userId;
             const query = 'SELECT * FROM Messages WHERE email = (SELECT email FROM Users WHERE id = ?)';
             [messages] = await connection.execute(query, [user]);
         }
 
         if (role === 'admin') {
+            // Raccolta di tutti i messaggi
             const query = 'SELECT * FROM Messages';
             [messages] = await connection.execute(query);
         }
@@ -208,6 +243,9 @@ app.get("/api/get_messages", authenticateToken, async (req, res) => {
             message: 'There was an error while getting the messages'
         });
     }
+    finally {
+        connection.release();
+    }
 });
 
 // Cancellazione di una prenotazione
@@ -218,40 +256,52 @@ app.delete("/api/cancel_reservation", authenticateToken, async (req, res) => {
     const connection = await pool.promise().getConnection();
 
     try {
+        // Inizio transazione per garantire la coerenza dei dati
         await connection.beginTransaction();
 
+        // Selezione della prenotazione da cancellare
         const query = 'SELECT * FROM Reservations WHERE id = ?';
         const [reservation] = await connection.execute(query, [reservationId]);
-        let success;
-
-        // Cancellazione della prenotazione
-        if (role === 'user') {
-            const userId = req.user.userId;
-            const query = 'DELETE FROM Reservations WHERE id = ? AND user = ?';
-            [success] = await connection.execute(query, [reservationId, userId]);
-        }
         
-        if (role === 'admin') {
-            const query = 'DELETE FROM Reservations WHERE id = ?';
-            [success] = await connection.execute(query, [reservationId]);
-        }
-        
-        // Invio messaggio di avvenuta cancellazione
-        if (success) {
-            const message = `Reservation ${reservation[0].id}: for ${reservation[0].videotape}, from ${reservation[0].start_date.slice(0, 10)} to ${reservation[0].end_date.slice(0, 10)} has been cancelled`;
-            const date = new Date().toJSON().slice(0, 10);
-            const query = `INSERT INTO Messages (first_name, last_name, email, sender, date, message) VALUES ( ?, ?, (SELECT email FROM Users WHERE id = ?), ?, ?, ?)`
-        
-            await connection.execute(query, ['-', '-', reservation[0].user, 'System', date, message]);
-
-        }
-        else {
+        // Verifica che la prenotazione esista
+        if (reservation.length === 0) {
             return res.json({
                 success: false,
-                message: 'You can only cancel your own reservations.'
+                message: 'Reservation not found.'
             });
         }
 
+        let deleteResult;
+
+        // Cancellazione della prenotazione per l'utente che la ha richiesta
+        if (role === 'user') {
+            const userId = req.user.userId;
+            const deleteQuery = 'DELETE FROM Reservations WHERE id = ? AND user = ?';
+            [deleteResult] = await connection.execute(deleteQuery, [reservationId, userId]);
+        }
+        
+        // Cancellazione della prenotazione per l'admin
+        if (role === 'admin') {
+            const deleteQuery = 'DELETE FROM Reservations WHERE id = ?';
+            [deleteResult] = await connection.execute(deleteQuery, [reservationId]);
+        }
+        
+        // Verifica che la cancellazione sia avvenuta con successo
+        if (deleteResult.affectedRows > 0) {
+            // Invio messaggio di avvenuta cancellazione
+            const message = `Reservation ${reservation[0].id}: for ${reservation[0].videotape}, from ${reservation[0].start_date.slice(0, 10)} to ${reservation[0].end_date.slice(0, 10)} has been cancelled`;
+            const date = new Date().toJSON().slice(0, 10);
+            const messageQuery = `INSERT INTO Messages (first_name, last_name, email, sender, date, message) VALUES ( ?, ?, (SELECT email FROM Users WHERE id = ?), ?, ?, ?)`
+        
+            await connection.execute(messageQuery, ['-', '-', reservation[0].user, 'System', date, message]);
+        } else {
+            return res.json({
+                success: false,
+                message: role === 'user' ? 'You can only cancel your own reservations.' : 'Reservation could not be cancelled.'
+            });
+        }
+
+        // Commit della transazione
         await connection.commit();
         return res.json({
             success: true,
@@ -287,8 +337,10 @@ app.post("/api/send_reservation", authenticateToken, async (req, res) => {
     const connection = await pool.promise().getConnection();
     try {
         // Controllo che la videocassetta non sia già prenotata per le date selezionate
-        const queryNotAvailable = 'SELECT * FROM Reservations WHERE videotape = ? AND (start_date <= ? AND end_date >= ?)'
-        const [notAvailable] = await connection.execute(queryNotAvailable, [videotape, end_date, start_date]);
+        // le date non si sovrappongono se: endExisting <= startNew OR startExisting >= endNew
+        // quindi cerco le prenotazioni per cui non è vero
+        const queryNotAvailable = 'SELECT * FROM Reservations WHERE videotape = ? AND NOT (end_date <= ? OR start_date >= ?)'
+        const [notAvailable] = await connection.execute(queryNotAvailable, [videotape, start_date, end_date]);  
         if (notAvailable.length > 0) {
             return res.json({
                 success: false,
@@ -296,6 +348,7 @@ app.post("/api/send_reservation", authenticateToken, async (req, res) => {
             });
         }
 
+        // Inserimento della prenotazione nel DB
         const query = 'INSERT INTO Reservations (user, videotape, start_date, end_date) VALUES (?, ?, ?, ?)';
         await connection.execute(query, [user, videotape, start_date, end_date]);
         return res.json({
@@ -339,7 +392,7 @@ app.post("/api/send_message", async (req, res) => {
         console.error("Errore nell'inserimento:", err);
         return res.status(500).json({
             success: false,
-            message: "Sorry! An error has occurred while sendind the message"
+            message: "Sorry! An error has occurred while sending the message"
         });
     }
     finally {
@@ -350,13 +403,46 @@ app.post("/api/send_message", async (req, res) => {
 // Registrazione per gli utenti
 app.post("/api/register", async (req, res) => {
     const { first_name, last_name, email, password } = req.body;
-    const query = "INSERT INTO Users (first_name, last_name, email, password) VALUES (?, ?, ?, ?)";
+    
+    // Validazione dei campi obbligatori
+    if (!first_name || !last_name || !email || !password) {
+        return res.status(400).json({
+            success: false,
+            message: "All fields are required"
+        });
+    }
+    
     const connection = await pool.promise().getConnection();
     try {
-        await connection.execute(query, [first_name, last_name, email, password]);
+        // Inserimento del nuovo utente
+        const query = "INSERT INTO Users (first_name, last_name, email, password) VALUES (?, ?, ?, ?)";
+        const [result] = await connection.execute(query, [first_name, last_name, email, password]);
+        
+        // Ottenimento dell'ID dell'utente appena creato
+        const userId = result.insertId;
+        
+        // Creazione del token JWT per l'utente appena registrato
+        const payload = {
+            userId: userId,
+            userName: first_name,
+            role: 'user'
+        };
+        const token = jwt.sign(payload, JWT_SECRET, {
+            algorithm: "HS256",
+            expiresIn: "1h"
+        });
+        
+        // Impostazione del cookie
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,
+            maxAge: 3600000,
+            sameSite: "lax"
+        });
+        
         return res.json({
             success: true,
-            message: "Registration successful!"
+            message: "Registration successful! You are now logged in."
         });
     } 
     catch (error) {
@@ -392,6 +478,8 @@ app.post("/api/user_login", async (req, res) => {
             })
         }
         const user = rows[0];
+
+        // Creazione del token JWT per l'utente loggato
         const payload = {
             userId: user.id,
             userName: user.first_name,
@@ -401,11 +489,12 @@ app.post("/api/user_login", async (req, res) => {
             algorithm: "HS256",
             expiresIn: "1h"
         });
+
+        // Impostazione del cookie
         res.cookie("token", token, {
             httpOnly: true,
             secure: true,
             maxAge: 3600000,
-            //maxAge: 120000,
             sameSite: "strict"
         });
         return res.json({
@@ -438,6 +527,8 @@ app.post("/api/admin_login", async (req, res) => {
                 message: "Login failed"
             })
         }
+
+        // Creazione del token JWT per l'admin loggato
         const payload = {
             adminName: rows[0].admin,
             role: 'admin'
@@ -446,6 +537,8 @@ app.post("/api/admin_login", async (req, res) => {
             algorithm: "HS256",
             expiresIn: "1h"
         });
+
+        // Impostazione del cookie
         res.cookie("token", token, {
             httpOnly: true,
             secure: true,
@@ -492,10 +585,8 @@ function authenticateToken(req, res, next) {
     
     // Utente non autenticato
     if (!token) {
-        // Richiesta API, non avviene reindirizzamento
         if (req.path.startsWith('/api/check_auth'))  return res.status(302).json({loggedIn: false});
 
-        // Richiesta pagina, necessario reindirizzamento
         return res.redirect(302, '/reserved_area.html');
     }
 

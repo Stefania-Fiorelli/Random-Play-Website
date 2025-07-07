@@ -28,6 +28,8 @@ window.onresize = function() {
     changeLogo();
 }
 
+// Gestisce la pagina home
+// Mostra le immagini in loop e gestisce i bottoni per passare alle immagini precedenti e successive
 function handleHome() {
     let index = 0;
 
@@ -43,6 +45,7 @@ function handleHome() {
     }, 9000);
 }
 
+// Mostra, una alla volta, le immagini nello slideshow
 function move(index, direction) {
     const track = document.getElementById("slideshow_track");
     const slides = document.getElementsByClassName("slide");
@@ -63,6 +66,10 @@ function move(index, direction) {
     return index;
 }
 
+// Gestisce la pagina Rent
+// Chiama la funzione per ottenere le videocassette dal server 
+// Ottenute le videoccassette chiama la funzione per costruire la pagina
+// Se è stato passato un parametro movieId, mostra i dettagli della videocassetta selezionata
 async function handleRent(){
     const result = await getVideotapes();
     let mainContainer = document.getElementById('videotapes_section');
@@ -83,6 +90,7 @@ async function handleRent(){
     }
 }
 
+// Richiede tutte le videocassette al server
 async function getVideotapes(){
     const response = await fetch("/api/get_videotapes");
     const data = await response.json();
@@ -90,6 +98,7 @@ async function getVideotapes(){
     
 }
 
+// Costruisce la pagina per la sezione videocassette
 function buildRentPage(videotapes) {
     const videotapesContainer =  document.getElementById('videotapes_container');
 
@@ -123,7 +132,9 @@ function buildRentPage(videotapes) {
     }
 }
 
+// Mostra i dettagli della videocassetta selezionata
 async function showVideotape(videotape) {
+    // Chiude  i dettagli delle eventuali videocassette già aperte
     const openContainers = document.querySelectorAll(".movie_container.active");
     openContainers.forEach(container => {
         const backButton = document.getElementById('hide_details');
@@ -132,6 +143,7 @@ async function showVideotape(videotape) {
 
     const detailsButton = document.getElementById(videotape);
 
+    // Richiede i dettagli della videocassetta al server
     const response = await fetch(`/api/get_videotape_details?title=${encodeURIComponent(videotape)}`);
     const result = await response.json();
 
@@ -196,6 +208,9 @@ async function showVideotape(videotape) {
     
 }
 
+// Gestisce la richiesta di prenotazione di una videocassetta
+// Mostra il form di prenotazione se l'utente è autenticato
+// Reindirizza l'utente non autenticato alla pagina di login, ricordando il titolo della videocassetta selezionata
 async function rentVideotape(videotape) {
     try {
         const response = await fetch("/api/check_auth");
@@ -217,6 +232,7 @@ async function rentVideotape(videotape) {
     }
 }
 
+// Mostra il form di prenotazione
 function showReservationForm(videotape) {
     // Nasconde il bottone per aprire il form
     const rentButton = document.getElementById('rent_button');
@@ -226,14 +242,14 @@ function showReservationForm(videotape) {
     const oldForm = document.getElementById('reservation_form');
     if (oldForm) oldForm.remove();
 
-    // Crea un form
+    // Crea il form di prenotazione
     const form = document.createElement('form');
     form.id = 'reservation_form';
 
-    const currentDate = new Date().toJSON().slice(0, 10);
-
     // Aggiunge il campo data-videotape, contenente il titolo del film selezionato, al form
     form.dataset.videotape = videotape;
+
+    const currentDate = new Date().toJSON().slice(0, 10);
 
     // Data inizio prenotazione 
     const labelStart = document.createElement('label');
@@ -286,6 +302,7 @@ function showReservationForm(videotape) {
     form.addEventListener('submit', sendReservation);
 }
 
+// Invia la richiesta di prenotazione al server
 async function sendReservation(event) {
     event.preventDefault();
     const form = event.target;
@@ -300,8 +317,8 @@ async function sendReservation(event) {
             headers: {'Content-Type': 'application/json'},
             body: jsonData
         });
-        if (response.status === 401) {
-            window.href = response.redirect;
+        if (response.status === 302) {
+            window.location.href = response.url;
         }
         const result = await response.json();
 
@@ -318,7 +335,8 @@ async function sendReservation(event) {
     }
 }
 
-
+// Gestisce la pagina Contacts
+// Mostra il form per inviare un messaggio al server
 function handleSubmitMessage(){
     const infoForm = document.getElementById("info_form");
     if(infoForm) {
@@ -329,6 +347,7 @@ function handleSubmitMessage(){
     }
 }
 
+// Invia il messaggio al server
 async function submitMessage() {
 
     const formRes = document.getElementById("info_form_res");
@@ -352,6 +371,8 @@ async function submitMessage() {
     }
 }
 
+// Gestisce la pagina Reserved Area
+// Mostra i form per registrare un nuovo utente o effettuare il login
 function handleReservedArea(){
     const registerForm = document.getElementById("register_form");
     if(registerForm) registerForm.addEventListener("submit", register);
@@ -363,6 +384,7 @@ function handleReservedArea(){
     if(adminLoginForm) adminLoginForm.addEventListener("submit", login);
 }
 
+// Registra un nuovo utente
 async function register(event) {
     event.preventDefault();
     const form = document.getElementById("register_form");
@@ -398,6 +420,7 @@ async function register(event) {
     }
 }
 
+// Effettua il login dell'utente o dell'admin
 async function login(event) {
     event.preventDefault();
     const form = event.target;
@@ -427,6 +450,8 @@ async function login(event) {
         formRes.textContent = result.message;
         if (result.success && form.id === "user_login_form") {
             form.reset();
+            // Se sono stati passati dei parametri, reindirizza l'utente alla pagina Rent ricordando il titolo della videocassetta che era stata selezionata
+            // Altrimenti reindirizza alla pagina di user_dashboard
             const params = new URLSearchParams(window.location.search);
             const redirect = params.get('redirect');
             const videotape = params.get('movieId');
@@ -446,6 +471,7 @@ async function login(event) {
     }
 }
 
+// Rende visibile i form di login
 function showLogin(overlayId, formId) {
     const form = document.getElementById(formId);
     if (form) form.reset();
@@ -454,6 +480,7 @@ function showLogin(overlayId, formId) {
     overlay.classList.toggle('active');
 }
 
+// Cambia il logo della pagina in base alla larghezza della finestra
 function changeLogo() {
     const oldLogo = document.getElementById("topnav_logo");
     if (oldLogo) oldLogo.remove();
@@ -471,6 +498,7 @@ function changeLogo() {
     topnav.prepend(logo);
 }
 
+// Apre o chiude il menu a tendina
 function openMenu() {
     document.getElementsByClassName("menu")[0].classList.toggle("responsive");
     

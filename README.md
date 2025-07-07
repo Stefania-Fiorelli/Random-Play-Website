@@ -48,15 +48,15 @@ CREATE DATABASE random_play;
 
 ### 6. Creare un utente per il Database e fornire i permessi
 ```sql 
-CREATE USER 'admin'@'localhost' IDENTIFIED BY 'randomplay1!';
-GRANT ALL PRIVILEGES ON random_play.* TO 'admin'@'localhost';
+CREATE USER 'user1'@'localhost' IDENTIFIED BY 'randomplay1!';
+GRANT ALL PRIVILEGES ON random_play.* TO 'user1'@'localhost';
 FLUSH PRIVILEGES;
-SHOW GRANTS FOR 'admin'@'localhost';
+SHOW GRANTS FOR 'user1'@'localhost';
 EXIT;
 ```
 
 ### 6. Popolare il Database
 ```bash
-mysql -u admin -p random_play < database.sql
+mysql -u user1 -p random_play < database.sql
 ```
 

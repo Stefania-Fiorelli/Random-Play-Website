@@ -1,8 +1,8 @@
 /*
 TO DO:
-- testa prenotazioni/messaggi di utenti diversi
-- la cassetta di cui stanno venendo visualizzati i dettagli è sempre postata in  testa alle altre. DECIDI COSA FARE 
 - TESTA SCADENZA TOKEN
+- dati personali nell'area riservata
+- mailto
 */
 
 body{
@@ -317,6 +317,14 @@ table tr:nth-of-type(even) {
     padding-bottom: 2%;
 }
 
+#videotapes_page_description {
+    font-size: 1.5em;
+    text-align: center;
+    display: block;
+    margin: 0 5em;
+    text-shadow: 3px 2px 3px #32323295;
+}
+
 #videotapes_container {
     display: flex;
     flex-wrap: wrap;
@@ -404,7 +412,7 @@ table tr:nth-of-type(even) {
     justify-content: space-evenly;
 
     padding: 2% 0;
-    margin: 0 5%;
+    margin: 1em 5%;
     background-color: #0000009c;
     border-radius: 10px;
     border: dashed 2px white;
@@ -725,7 +733,7 @@ form {
 
 .logout_button {
     position: fixed;
-    z-index: 2;
+    z-index: 6;
     top: 9em;
     right: 1%;
     font-size: 1em;
@@ -749,7 +757,7 @@ form {
 }
 
 #user_dashboard section {
-    width: 50%; 
+    width: 50%;
 }
 
 #admin_dashboard section {
@@ -874,6 +882,35 @@ form {
     top: 0.5em;
     left: 1%;
     font-size: 1.5em;
+}
+
+#user_info_div {
+    width: 100%;
+    position: absolute;
+    top: 8em;
+    z-index: 2;
+    color: white;
+    margin: auto;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1em 0;
+}
+
+#user_info_div h2 {
+    color: white;
+}
+
+#user_info_div p {
+    font-size: 1.5em;
+    margin: 0;
+}
+
+#user_info_div.inactive {
+    display: none;
 }
 
 .table_wrapper {
@@ -1208,6 +1245,21 @@ form {
     .logout_button:hover {
         background-color: #32323200;
         color: white;
+    }
+
+    #user_info_div {
+        align-items: flex-start;
+        padding: 1em;
+        width: 80%;
+    }
+
+    #user_info_div h2 {
+        text-align: left;
+        font-size: 1.2em;
+    }
+    
+    #user_info_div p {
+        font-size: 1em;
     }
 
     #user_dashboard section, #admin_dashboard section {
