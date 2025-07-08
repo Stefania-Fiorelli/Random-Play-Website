@@ -12,7 +12,7 @@ async function showUserInfo() {
     try {
         const response = await fetch("/api/get_user_info");
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
 
@@ -37,7 +37,7 @@ async function showReservations() {
     try {
         const response = await fetch("/api/get_reservations");
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
 
@@ -140,7 +140,7 @@ async function showMessages() {
     try {
         const response = await fetch("/api/get_messages");
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
 
@@ -242,7 +242,7 @@ async function cancelReservation(event) {
             body: jsonData
         });
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
         alert(result.message);

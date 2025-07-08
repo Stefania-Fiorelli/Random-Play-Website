@@ -1,6 +1,14 @@
 window.onload = function() {
     changeLogo();
 
+    // Se nella pagina di errore e viene passato un parametro, mostra lo stato di errore
+    const errorStatusElem = document.getElementById('error-status');
+    if (errorStatusElem) {
+        const params = new URLSearchParams(window.location.search);
+        const status = params.get('status') || 'Unknown';
+        errorStatusElem.textContent = status + ' Error';
+    }
+
     // Controlla pagina caricata
     switch (window.location.pathname) {
         case '/':
@@ -198,7 +206,6 @@ async function showVideotape(videotape) {
             detailsButton.style.display = "inline-block";
             movieContainer.classList.remove("active");
             movieContainer.querySelector('.movie_overlay').prepend(movieTitle);
-            //location.reload();
         });
 
     }
@@ -318,7 +325,7 @@ async function sendReservation(event) {
             body: jsonData
         });
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
 

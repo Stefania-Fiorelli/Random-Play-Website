@@ -571,12 +571,12 @@ app.post("/api/logout", authenticateToken, (req, res) => {
 });
 
 function authorizeUser(req, res, next) {
-    if (req.user.role !== 'user') return res.status(403).sendFile(__dirname + '/public/error.html');
+    if (req.user.role !== 'user') return res.status(403).redirect('/error.html?status=403');
     next();
 }
 
 function authorizeAdmin(req, res, next) {
-    if (req.user.role !== 'admin') return res.status(403).sendFile(__dirname + '/public/error.html');
+    if (req.user.role !== 'admin') return res.status(403).redirect('/error.html?status=403');
     next();
 }
 
@@ -605,7 +605,7 @@ function authenticateToken(req, res, next) {
 
 // Invia Pagina Non Trovata in caso di errore 404
 app.use((req, res) => {
-    res.status(404).sendFile(__dirname + '/public/error.html');
+    res.status(404).redirect('/error.html?status=404');
 });
 
 app.listen(PORT, () => {

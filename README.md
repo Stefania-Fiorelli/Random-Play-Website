@@ -1,5 +1,20 @@
 # Random Play
 
+## Manuale d'uso per Admin
+
+Gli Admin possono effettuare l'accesso mediante il relativo form di login presente nella pagina Reserved Area
+usando le credenziali:
+<br> `Admin: admin` 
+<br> `Password: randomplay1!`
+### Insert Videotape
+Gli Admin possono aggiungere, mediante il form nella sezione Insert Videotape, nuove videocassette disponibili per il noleggio. Affinchè l'immagine di copertina del film venga visualizzata è necessario che l'immagine venga inserita nella directory `/public/images/videotapes` e che nel campo Cover del form venga scritto il nome completo dell'immagine (es. `The_Ridu_Tour.png`).
+
+### Show Reservations
+Gli Admin possono visualizzare le prenotazioni di tutti gli utenti con le rispettive informazioni. Premendo il bottone `Cancel` possono decidere di cancellare una prenotazione. Se una prenotazione viene elimata, è generato un messaggio, con mittente System e destinatario l'utente che aveva effettuato la prenotazione, al fine di notificare gli utenti della cancellazione.
+
+### Show Messages
+Nella sezione Show Messages gli Admin possono visualizzare tutti i messaggi generati dal sistema e inviati dagli utenti, registrati e non, mediante il form presente nella pagina Contact. Possono rispondere tramite email premendo sull'email del cliente mittente.
+
 ## Avvio
 ```bash
 npm start
@@ -31,7 +46,12 @@ DB_PASSWORD='randomplay1!'
 JWT_SECRET='gbeuDSAdwsfQGWQIASGYasdgh'
 ```
 
-### 4. Avviare MySQL
+### 4. Installare MySQL Server
+```bash
+sudo apt-get install mysql-server
+```
+
+### 5. Avviare MySQL
 ``` bash 
 sudo systemctl start mysql
 ```

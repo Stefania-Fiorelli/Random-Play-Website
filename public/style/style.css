@@ -1,10 +1,3 @@
-/*
-TO DO:
-- TESTA SCADENZA TOKEN
-- dati personali nell'area riservata
-- mailto
-*/
-
 body{
     background-color: #323232;
     color: white;
@@ -109,7 +102,7 @@ table tr:nth-of-type(even) {
     padding: 1em;
 }
 
-/*L'icona del menu burger è nascosta nella versiona desktop*/
+/*L'icona del menu burger è nascosta nella versione desktop*/
 #burger {
     display: none;
 }
@@ -246,6 +239,13 @@ table tr:nth-of-type(even) {
     display: grid;
     background-color: #323232;
     grid-template-columns: 1fr 1fr 1fr;
+}
+
+#managers_section_title {
+    grid-column: 1 / span 3;
+    text-align: center;
+    color: white;
+    padding-top: 0.5em;
 }
 
 #belle_description {
@@ -756,11 +756,11 @@ form {
     overflow: hidden;
 }
 
-#user_dashboard section {
+#user_dashboard .res_area_section {
     width: 50%;
 }
 
-#admin_dashboard section {
+#admin_dashboard .res_area_section {
     width: 33.33%;
 }
 
@@ -933,6 +933,26 @@ form {
 
 .res_area_section.active table {
     width: 100%;
+}
+
+
+/*---------------------------- PAGINA ERRORE ----------------------------*/
+
+#error-status {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 8em;
+    padding-top: 3em;
+    color: white;
+    text-shadow: 5px 5px 5px #32323295;
+}
+
+#error-image {
+    width: 100%;
+    margin: auto;
+    padding-top: 4em;
 }
 
 
@@ -1262,12 +1282,12 @@ form {
         font-size: 1em;
     }
 
-    #user_dashboard section, #admin_dashboard section {
+    #user_dashboard .res_area_section, #admin_dashboard .res_area_section {
         width: 100%;
         height: 20em;
     }
 
-    #user_dashboard section.active, #admin_dashboard section.active {
+    #user_dashboard .res_area_section.active, #admin_dashboard .res_area_section.active {
         height: auto;
     }
 
@@ -1292,6 +1312,12 @@ form {
 
     table {
         font-size: 1em;
+    }
+
+    /*---------------------------- PAGINA ERRORE ----------------------------*/
+
+    #error-status {
+        font-size: 3em;
     }
 
     /*---------------------------- FOOTER ----------------------------*/

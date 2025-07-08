@@ -43,10 +43,10 @@ CREATE TABLE IF NOT EXISTS Messages (
 );
 
 INSERT INTO Users (first_name, last_name, email, password) VALUES
-('Stefania', 'Fiorelli', 'stefaniafiorelli03@gmail.com', 'k');
+('Stefania', 'Fiorelli', 'stefania.fiorelli@studenti.unipg.it', 'stefania3');
 
 INSERT INTO Admins (admin, password) VALUES
-('stefania', 'a');
+('admin', 'randomplay1!');
 
 
 INSERT INTO Videotapes (title, genre, image, description) VALUES

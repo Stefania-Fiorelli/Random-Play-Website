@@ -100,7 +100,7 @@ async function insertVideotape() {
             body: jsonData
         });
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
 
@@ -117,7 +117,7 @@ async function showReservations() {
     try {
         const response = await fetch("/api/get_reservations");
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
 
@@ -223,7 +223,7 @@ async function showMessages() {
     try {
         const response = await fetch("/api/get_messages");
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
 
@@ -295,9 +295,17 @@ async function showMessages() {
                     message.message
                 ];
 
-                values.forEach(value => {
+                values.forEach((value, index) => {
                     const td = document.createElement('td');
-                    td.textContent = value;
+                    // Se è la colonna dell'email, crea un link per inviare un'email
+                    if (index === 2) {
+                        const a = document.createElement('a');
+                        a.href = 'mailto:' + value;
+                        a.textContent = value;
+                        td.appendChild(a);
+                    } else {
+                        td.textContent = value;
+                    }
                     row.appendChild(td);
                 });
                 table.appendChild(row);
@@ -325,7 +333,7 @@ async function cancelReservation(event) {
             body: jsonData
         });
         if (response.status === 302) {
-            window.location.href = response.url;
+            window.location.href = '/error.html?status=302';
         }
         const result = await response.json();
         alert(result.message);
